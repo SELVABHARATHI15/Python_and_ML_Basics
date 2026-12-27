@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Basics Lab</title>
+<meta name="claude:search" content="A Python learning page with short lessons from basics to machine learning. Read the code, edit and run the plain Python lessons in the browser, try a practice task and mark lessons done. A sidebar lists the topics.">
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1d2320;--mute:#5d6862;--line:#dfe3de;--acc:#1f6f54;--code:#f0f3f0}
+@media(prefers-color-scheme:dark){:root{--bg:#131715;--card:#1b211e;--ink:#e6ebe8;--mute:#9aa7a0;--line:#2c3531;--acc:#6fcba8;--code:#111513}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1040px;margin:auto;padding:24px}
+nav{position:sticky;top:16px;align-self:start}nav a{display:flex;justify-content:space-between;padding:6px 0;color:var(--ink);text-decoration:none}
+small,.in{color:var(--mute)}h1{margin:0 0 4px;font-size:1.5rem}h2{margin:28px 0 10px;color:var(--acc)}h3{margin:0}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+pre{margin:8px 0;padding:12px;background:var(--code);border-radius:8px;overflow:auto;font-size:13.5px}pre.out{max-height:320px;border-left:3px solid var(--acc)}
+.code{position:relative}.copy{position:absolute;right:8px;top:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+img{max-width:100%;background:#fff;border-radius:8px}.fix{color:var(--acc);font-size:.9rem}summary{cursor:pointer;color:var(--acc)}
+input[type=search]{width:100%;padding:8px;margin:10px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.hljs-keyword,.hljs-built_in{color:var(--acc);font-weight:600}.hljs-string{color:#b0602a}.hljs-comment{color:var(--mute);font-style:italic}
+.try,.run,.stop,.reset{background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:6px 14px;margin:6px 6px 0 0;cursor:pointer}button:disabled{opacity:.5}
+textarea{width:100%;margin-top:6px;padding:10px;font:13.5px/1.5 ui-monospace,monospace;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr);padding:14px}nav{position:static}}
+</style></head><body><div class="wrap">
+<nav><h1>Python Basics Lab</h1><small id="prog">56 lessons</small>
+<input type="search" id="q" placeholder="Search lessons" aria-label="Search lessons"><a href="#t0">Basics <small>9</small></a><a href="#t1">Conditions and loops <small>7</small></a><a href="#t2">Functions <small>5</small></a><a href="#t3">Collections <small>7</small></a><a href="#t4">Object oriented <small>6</small></a><a href="#t5">NumPy and Pandas <small>9</small></a><a href="#t6">Charts <small>5</small></a><a href="#t7">Machine learning <small>8</small></a></nav>
+<main><h2 id="t0">Basics</h2><article data-id="program_1"><h3>Data types</h3><p>type() tells you what kind of value a variable holds. One name can hold different types over time.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">a=5
+print(type(a),end=&quot; &quot;)
+a=1.3
+print(type(a),end=&quot; &quot;)
+a=1j
+print(type(a))
+a=[1,2,3]
+print(type(a),end=&quot; &quot;)
+a=(&quot;1&quot;,&quot;2&quot;,&quot;3&quot;)
+print(type(a),end=&quot; &quot;)
+a={1,2,3}
+print(type(a),end=&quot; &quot;)
+a={1:&quot;1&quot;,2:&quot;2&quot;}
+print(type(a))
+a=True
+print(type(a),end=&quot; &quot;)
+a=b&quot;5&quot;
+print(type(a))
+a=memoryview(bytes(5))
+print(type(a),end=&quot; &quot;)
+a=None
+print(type(a))</code></pre></div><details><summary>Show output</summary><pre class='out'>&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;complex&#x27;&gt;
+&lt;class &#x27;list&#x27;&gt; &lt;class &#x27;tuple&#x27;&gt; &lt;class &#x27;set&#x27;&gt; &lt;class &#x27;dict&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt; &lt;class &#x27;bytes&#x27;&gt;
+&lt;class &#x27;memoryview&#x27;&gt; &lt;class &#x27;NoneType&#x27;&gt;</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Add a frozenset and a range, then print their types.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="program_2"><h3>A tour of the basics</h3><p>Variables, operators, if/elif/else, for and while loops in one program.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python"># 1. Display Statement
+print(&quot;--- Demonstrating Basic Programming Concepts ---&quot;)
+print(&quot;This program covers display statements, data types, variables, operators, conditional statements, and loops.&quot;)
+
+# 2. Variables and Data Types
+print(&quot;\n--- Variables and Data Types ---&quot;)
+# Integer variable
+integer_var = 10
+print(f&quot;Variable &#x27;integer_var&#x27; has value: {integer_var} and is of type: {type(integer_var)}&quot;)
+
+# Float variable
+float_var = 25.75
+print(f&quot;Variable &#x27;float_var&#x27; has value: {float_var} and is of type: {type(float_var)}&quot;)
+
+# String variable
+string_var = &quot;Hello, Python!&quot;
+print(f&quot;Variable &#x27;string_var&#x27; has value: &#x27;{string_var}&#x27; and is of type: {type(string_var)}&quot;)
+
+# Boolean variable
+boolean_var = True
+print(f&quot;Variable &#x27;boolean_var&#x27; has value: {boolean_var} and is of type: {type(boolean_var)}&quot;)
+
+# List variable (example of a collection data type)
+list_var = [1, 2, 3, 4, 5]
+print(f&quot;Variable &#x27;list_var&#x27; has value: {list_var} and is of type: {type(list_var)}&quot;)
+
+# 3. Operators
+print(&quot;\n--- Operators ---&quot;)
+x = 20
+y = 5
+
+# Arithmetic Operators
+print(f&quot;x + y = {x + y} (Addition)&quot;)
+print(f&quot;x - y = {x - y} (Subtraction)&quot;)
+print(f&quot;x * y = {x * y} (Multiplication)&quot;)
+print(f&quot;x / y = {x / y} (Division)&quot;)
+print(f&quot;x % y = {x % y} (Modulo)&quot;)
+print(f&quot;x ** 2 = {x ** 2} (Exponentiation)&quot;)
+print(f&quot;x // y = {x // y} (Floor Division)&quot;)
+
+# Comparison Operators
+print(f&quot;x &gt; y is {x &gt; y}&quot;)
+print(f&quot;x &lt; y is {x &lt; y}&quot;)
+print(f&quot;x == 20 is {x == 20}&quot;)
+print(f&quot;x != 10 is {x != 10}&quot;)
+
+# Logical Operators
+is_positive = x &gt; 0
+is_even = x % 2 == 0
+print(f&quot;is_positive and is_even is {is_positive and is_even}&quot;)
+print(f&quot;is_positive or is_even is {is_positive or is_even}&quot;)
+print(f&quot;not is_even is {not is_even}&quot;)
+
+# 4. Conditional Statement (if-elif-else)
+print(&quot;\n--- Conditional Statement ---&quot;)
+temperature = 30
+
+if temperature &gt; 30:
+    print(&quot;It&#x27;s a hot day.&quot;)
+elif temperature &gt; 20:
+    print(&quot;It&#x27;s a warm day.&quot;)
+else:
+    print(&quot;It&#x27;s a cool day.&quot;)
+
+# 5. Loop (for loop)
+print(&quot;\n--- Loop (for loop) ---&quot;)
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+for fruit in fruits:
+    print(f&quot;Current fruit: {fruit}&quot;)
+
+# Loop (while loop)
+print(&quot;\n--- Loop (while loop) ---&quot;)
+count = 0
+while count &lt; 3:
+    print(f&quot;Count is: {count}&quot;)
+    count += 1
+
+print(&quot;\n--- Program Finished ---&quot;)</code></pre></div><details><summary>Show output</summary><pre class='out'>--- Demonstrating Basic Programming Concepts ---
+This program covers display statements, data types, variables, operators, conditional statements, and loops.
+
+--- Variables and Data Types ---
+Variable &#x27;integer_var&#x27; has value: 10 and is of type: &lt;class &#x27;int&#x27;&gt;
+Variable &#x27;float_var&#x27; has value: 25.75 and is of type: &lt;class &#x27;float&#x27;&gt;
+Variable &#x27;string_var&#x27; has value: &#x27;Hello, Python!&#x27; and is of type: &lt;class &#x27;str&#x27;&gt;
+Variable &#x27;boolean_var&#x27; has value: True and is of type: &lt;class &#x27;bool&#x27;&gt;
+Variable &#x27;list_var&#x27; has value: [1, 2, 3, 4, 5] and is of type: &lt;class &#x27;list&#x27;&gt;
+
+--- Operators ---
+x + y = 25 (Addition)
+x - y = 15 (Subtraction)
+x * y = 100 (Multiplication)
+x / y = 4.0 (Division)
+x % y = 0 (Modulo)
+x ** 2 = 400 (Exponentiation)
+x // y = 4 (Floor Division)
+x &gt; y is True
+x &lt; y is False
+x == 20 is True
+x != 10 is True
+is_positive and is_even is True
+is_positive or is_even is True
+not is_even is False
+
+--- Conditional Statement ---
+It&#x27;s a warm day.
+
+--- Loop (for loop) ---
+Current fruit: apple
+Current fruit: banana
+Current fruit: cherry
+
+--- Loop (while loop) ---
+Count is: 0
+Count is: 1
+Count is: 2
+
+--- Program Finished ---</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Change temperature so the hot day message prints.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="program_3"><h3>Input and type conversion</h3><p>input() always gives text. int(), float() and complex() convert it.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">a=eval(input(&quot;Enter any value:&quot;))
+print(type(a))
+a=int(input(&quot;Enter any int value:&quot;))
+print(a)
+a=float(input(&quot;Enter any float value:&quot;))
+print(a)
+a=complex(input(&quot;Enter any complex value:&quot;))
+print(a)
+a=str(input(&quot;Enter any string value:&quot;))
+print(a)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>3.5, 7, 2.5, 1+2j, hello</code></p><pre class='out'>Enter any value:&lt;class &#x27;float&#x27;&gt;
+Enter any int value:7
+Enter any float value:2.5
+Enter any complex value:(1+2j)
+Enter any string value:hello</pre></details><button class="try" data-in="3.5&#10;7&#10;2.5&#10;1+2j&#10;hello&#10;">Try it</button><p class="task"><b>Practice:</b> Replace eval() on the first line. What type do you get without it?</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="operation"><h3>Arithmetic and bitwise operators</h3><p>Math operators work on values, bitwise operators work on their binary bits.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">a=4
+b=2
+print(&quot;Arithmetic Operation&quot;)
+print(&quot;add&quot;,a+b)
+print(&quot;sub&quot;,a-b)
+print(&quot;mul&quot;,a*b)
+print(&quot;div&quot;,a/b)
+print(&quot;mod&quot;,a%b)
+print(&quot;pow&quot;,a**b)
+print(&quot;floordiv&quot;,a//b)
+print(&quot;bitwise operation&quot;)
+print(&quot;bitwise and&quot;,a&amp;b)
+print(&quot;bitwise or&quot;,a|b)
+print(&quot;bitwise xor&quot;,a^b)
+print(&quot;bitwise not&quot;,~a)
+print(&quot;right shift&quot;,a&gt;&gt;b)
+print(&quot;left shift&quot;,a&lt;&lt;b)
+print(&quot;absolute value&quot;,abs(a))
+print(&quot;round off&quot;,round(a))</code></pre></div><details><summary>Show output</summary><pre class='out'>Arithmetic Operation
+add 6
+sub 2
+mul 8
+div 2.0
+mod 0
+pow 16
+floordiv 2
+bitwise operation
+bitwise and 0
+bitwise or 6
+bitwise xor 6
+bitwise not -5
+right shift 1
+left shift 16
+absolute value 4
+round off 4</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Set a=10, b=3 and predict every line before running.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="operator_precedence_examples"><h3>Operator precedence</h3><p>Multiplication runs before addition. Parentheses change the order.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python"># Example showing operator precedence
+result = 2 + 3 * 4    # Multiplication happens before addition
+print(result)         # Output: 14, not 20
+
+# Using parentheses to change precedence
+result = (2 + 3) * 4  # Addition happens first due to parentheses
+print(result)         # Output: 20</code></pre></div><details><summary>Show output</summary><pre class='out'>14
+20</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Add an example with ** and a minus sign.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="precedence check"><h3>Precedence puzzle</h3><p>Work out unary minus, then multiplication, then addition.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">v=5
+s= 10 + -v
+print(s)
+d =10 + -s * v + 5 * 2
+print(d)</code></pre></div><details><summary>Show output</summary><pre class='out'>5
+-5</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Guess the output before you open it.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="(A+B)^2"><h3>(a+b) squared</h3><p>The algebra identity written as Python expressions.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">a = eval(input(&quot;enter a:&quot;))
+b = eval(input(&quot;enter b:&quot;))
+print(&quot;a+b hole square:&quot;,(a ** 2) + (b ** 2) + (2 * a * b))</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>2, 3</code></p><pre class='out'>enter a:enter b:a+b hole square: 25</pre></details><button class="try" data-in="2&#10;3&#10;">Try it</button><p class="task"><b>Practice:</b> Check the result against (a+b)**2.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="area_of_circle"><h3>Area of a circle</h3><p>Read a radius and apply pi times r squared.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">r =eval(input(&quot;enter the radius of circle:&quot;))
+area = 3.14*r*r
+print(&quot;area of circle is:&quot;,area)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>5</code></p><pre class='out'>enter the radius of circle:area of circle is: 78.5</pre></details><button class="try" data-in="5&#10;">Try it</button><p class="task"><b>Practice:</b> Use math.pi instead of 3.14.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="simple_interest"><h3>Simple interest</h3><p>Principal, time and rate combined in one formula.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">amount = eval(input(&quot;Enter amount: &quot;))
+time = eval(input(&quot;Enter time: &quot;))
+rate = eval(input(&quot;Enter rate: &quot;))
+print(&quot;Simple interest is&quot;, (time * rate * amount) / 100)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>1000, 2, 5</code></p><pre class='out'>Enter amount: Enter time: Enter rate: Simple interest is 100.0</pre></details><button class="try" data-in="1000&#10;2&#10;5&#10;">Try it</button><p class="task"><b>Practice:</b> Also print the total amount payable.</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t1">Conditions and loops</h2><article data-id="odd_or_even"><h3>Odd or even</h3><p>The remainder operator % checks divisibility.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">a=eval(input(&quot;enter a number:&quot;))
+if a%2==0:
+    print(&quot;even&quot;)
+else:
+    print(&quot;odd&quot;)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>7</code></p><pre class='out'>enter a number:odd</pre></details><button class="try" data-in="7&#10;">Try it</button><p class="task"><b>Practice:</b> Handle zero with its own message.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="eligible_for_donat"><h3>Nested if</h3><p>The second question is asked only when the first test passes.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">age = eval(input(&quot;Enter your age:&quot;))
+if(age &gt;= 18):
+    weight = eval(input(&quot;Enter your weight:&quot;))
+    if(weight &gt;= 50):
+        print(&quot;Eligible for donation&quot;)
+    else:
+        print(&quot;Not eligible&quot;)
+else:
+    print(&quot;Not eligible&quot;)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>20, 55</code></p><pre class='out'>Enter your age:Enter your weight:Eligible for donation</pre></details><button class="try" data-in="20&#10;55&#10;">Try it</button><p class="task"><b>Practice:</b> Say why a person is not eligible.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="grade"><h3>Grade calculator</h3><p>An elif chain checks ranges from highest to lowest.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">s1 =eval(input(&quot;enter the mark 1:&quot;))
+s2 =eval(input(&quot;enter the mark 2:&quot;))
+s3 =eval(input(&quot;enter the mark 3:&quot;))
+s4 =eval(input(&quot;enter the mark 4:&quot;))
+s5 =eval(input(&quot;enter the mark 5:&quot;))
+sump =s1+s2+s3+s4+s5
+avg =sump/5
+print(&quot;the average is:&quot;,avg)
+if avg&gt;=95:
+    print(&quot;grade s&quot;)
+elif avg&gt;=90:
+    print(&quot;grade a&quot;)
+elif avg&gt;=80:
+    print(&quot;grade b&quot;)
+elif avg&gt;=70:
+    print(&quot;grade c&quot;)
+elif avg&gt;=60:
+    print(&quot;grade d&quot;)
+else:
+    print(&quot;fail&quot;)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>90, 85, 80, 95, 88</code></p><pre class='out'>enter the mark 1:enter the mark 2:enter the mark 3:enter the mark 4:enter the mark 5:the average is: 87.6
+grade b</pre></details><button class="try" data-in="90&#10;85&#10;80&#10;95&#10;88&#10;">Try it</button><p class="task"><b>Practice:</b> Read the five marks with a loop.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="weird_or_not"><h3>Combining conditions</h3><p>and joins tests. Python allows chains such as 2&lt;=n&lt;=5.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">n = eval(input(&quot;enter a number: &quot;))
+if n%2!=0:
+    print(&quot;weird&quot;)
+elif n%2==0 and 2&lt;=n&lt;=5:
+    print(&quot;not weird&quot;)
+elif n%2==0 and 6&lt;=n&lt;=20:
+    print(&quot;weird&quot;)
+else:
+    print(&quot;not weird&quot;)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>8</code></p><pre class='out'>enter a number: weird</pre></details><button class="try" data-in="8&#10;">Try it</button><p class="task"><b>Practice:</b> Shorten it to two branches.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="for_loop"><h3>Sum with a for loop</h3><p>range(1, n+1) counts from 1 to n.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">class Loop:
+    def loop(self,n):
+        sum1 = 0
+        for i in range(1,n+1):
+            sum1 += i
+        return sum1
+n = eval(input())
+a = Loop()
+print(a.loop(n))</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>10</code></p><pre class='out'>55</pre></details><button class="try" data-in="10&#10;">Try it</button><p class="task"><b>Practice:</b> Sum only the even numbers.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="table"><h3>Multiplication table</h3><p>A loop prints one row per step.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">n = eval(input(&quot;Enter a number: &quot;))
+r = eval(input(&quot;Enter a range: &quot;))
+for i in range(1, r+1):
+    print(n, &quot;x&quot;, i, &quot;=&quot;, n*i)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>5, 10</code></p><pre class='out'>Enter a number: Enter a range: 5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50</pre></details><button class="try" data-in="5&#10;10&#10;">Try it</button><p class="task"><b>Practice:</b> Format the rows with an f-string.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="while_loop"><h3>Digits with a while loop</h3><p>% 10 takes the last digit and // 10 removes it. The result is the number minus its reverse.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">a = int(input(&quot;Enter the number:&quot;))
+rev = 0
+n = a
+while a != 0:
+    rem = a % 10
+    rev = rev * 10 + rem
+    a = a // 10
+print(&quot;The number is:&quot;,n-rev)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>1234</code></p><pre class='out'>Enter the number:The number is: -3087</pre></details><button class="try" data-in="1234&#10;">Try it</button><p class="task"><b>Practice:</b> Change it to report whether the number is a palindrome.</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t2">Functions</h2><article data-id="function"><h3>Four kinds of function</h3><p>With or without arguments, with or without a return value.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">#1.with argument with return
+def greet(name):
+    return &quot;Hello &quot;+name
+print(greet(&quot;selva&quot;))
+#2.with argument without return
+def greet(name):
+    print(&quot;Hello &quot;+name)
+greet(&quot;selva&quot;)
+#3.without argument with return
+def greet():
+    return &quot;Hello sir&quot;
+print(greet())
+#4.without argument without return
+def greet():
+    print(&quot;Hello sir&quot;)
+greet()</code></pre></div><details><summary>Show output</summary><pre class='out'>Hello selva
+Hello selva
+Hello sir
+Hello sir</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Give the four functions different names, so none replaces another.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="program_4"><h3>Default arguments</h3><p>b and c have values already, so you may leave them out.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">def add(a,b=5,c=10):
+    return a+b+c
+a = eval(input(&quot;Enter a number: &quot;))
+b = eval(input(&quot;Enter a number: &quot;))
+print(add(a,b))</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>1, 2</code></p><pre class='out'>Enter a number: Enter a number: 13</pre></details><button class="try" data-in="1&#10;2&#10;">Try it</button><p class="task"><b>Practice:</b> Call add(1, c=2).</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="lambda"><h3>Lambda</h3><p>A one-line function. This one calls itself to get a factorial.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">fact = lambda x: 1 if x == 0 else x * fact(x - 1)
+print(&quot;fact&quot;,fact(5))</code></pre></div><details><summary>Show output</summary><pre class='out'>fact 120</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Rewrite it with def. Which is easier to read?</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="recursion"><h3>Recursion</h3><p>A function calls itself until it reaches a base case.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">def rec(num):
+    if num == 1:
+        return 1
+    else:
+        return num * rec(num - 1)
+n = eval(input(&quot;Enter a number: &quot;))
+print(rec(n))</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>5</code></p><pre class='out'>Enter a number: 120</pre></details><button class="try" data-in="5&#10;">Try it</button><p class="task"><b>Practice:</b> Make it work for 0. Right now it never stops.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="fibonacci_series"><h3>Fibonacci</h3><p>Each number is the sum of the two before it.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">def fibonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
+n = eval(input(&quot;Enter a number: &quot;))
+if n &lt; 0:
+    print(&quot;negative number&quot;)
+else:
+    print(&quot;Fibonacci series:&quot;)
+    for i in range(n):
+        print(fibonacci(i))</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>7</code></p><pre class='out'>Enter a number: Fibonacci series:
+0
+1
+1
+2
+3
+5
+8</pre></details><button class="try" data-in="7&#10;">Try it</button><p class="task"><b>Practice:</b> Do it with a loop and compare speed at n=30.</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t3">Collections</h2><article data-id="sequence"><h3>List, tuple, set, dict</h3><p>The four main containers, printed side by side.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">list1=[1,2,3,4,5,6]
+print(&quot;list&quot;,list1,&quot;-&quot; ,*list1)
+tuple1=(1,2,3,4,5,6)
+print(&quot;tuple&quot;,tuple1,&quot;-&quot; ,*tuple1)
+set1={1,2,3,4,5,6}
+print(&quot;set&quot;,set1,&quot;-&quot; ,*set1)
+dict1={1:&quot;a&quot;,2:&quot;b&quot;,3:&quot;c&quot;,4:&quot;d&quot;,5:&quot;e&quot;,6:&quot;f&quot;}
+print(dict1.keys())
+print(dict1.values())
+print(dict1.items())</code></pre></div><details><summary>Show output</summary><pre class='out'>list [1, 2, 3, 4, 5, 6] - 1 2 3 4 5 6
+tuple (1, 2, 3, 4, 5, 6) - 1 2 3 4 5 6
+set {1, 2, 3, 4, 5, 6} - 1 2 3 4 5 6
+dict_keys([1, 2, 3, 4, 5, 6])
+dict_values([&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;])
+dict_items([(1, &#x27;a&#x27;), (2, &#x27;b&#x27;), (3, &#x27;c&#x27;), (4, &#x27;d&#x27;), (5, &#x27;e&#x27;), (6, &#x27;f&#x27;)])</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Add a repeated item to each. What changes?</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="list_method"><h3>List methods</h3><p>append, extend, insert, pop, sort, reverse and slicing.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python"># a =list(map(eval,input(&quot;enter the values separate with (\&quot;,\&quot;) symbol:&quot;).split(&quot;,&quot;)))
+a =[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,&#x27;d&#x27;]
+print(*a)
+a.append(&quot;e&quot;)
+print(a)
+a.extend(&#x27;f&#x27;)
+print(a)
+a.insert(3,&#x27;g&#x27;)
+print(a)
+print(a.index(&#x27;e&#x27;))
+a.pop()
+print(a)
+a.sort()
+print(a)
+a.reverse()
+print(a)
+print(len(a))
+print(a[1:4])
+p = &#x27;a&#x27; in a
+print(p)
+a.clear()
+print(a)</code></pre></div><details><summary>Show output</summary><pre class='out'>a b c d
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;]
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;]
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;g&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;]
+5
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;g&#x27;, &#x27;d&#x27;, &#x27;e&#x27;]
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;g&#x27;]
+[&#x27;g&#x27;, &#x27;e&#x27;, &#x27;d&#x27;, &#x27;c&#x27;, &#x27;b&#x27;, &#x27;a&#x27;]
+6
+[&#x27;e&#x27;, &#x27;d&#x27;, &#x27;c&#x27;]
+True
+[]</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Predict the list after each line.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="tuple_method"><h3>Tuple methods</h3><p>Tuples cannot change. You can count, search and join them.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python"># tup =tuple(map(eval,input().split(&#x27;,&#x27;)))
+tup =(1,2,5,3,4)
+print(*tup)
+print(tup.count(2))
+print(tup.index(3))
+print(tup.index(3,1))
+print(tup.index(3,1,4))
+print(max(tup))
+print(min(tup))
+print(tup[2])
+tup2 =(4,5,6)
+tup =tup+tup2
+print(tup)
+print(tup2*2)</code></pre></div><details><summary>Show output</summary><pre class='out'>1 2 5 3 4
+1
+3
+3
+3
+5
+1
+5
+(1, 2, 5, 3, 4, 4, 5, 6)
+(4, 5, 6, 4, 5, 6)</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Try tup[0]=9 and read the error.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="set_method"><h3>Set methods</h3><p>Sets keep unique items and support union and intersection.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python"># a = set(map(int,input(&quot;enter the values separate with (\&quot;,\&quot;) symbol:&quot;).split(&quot;,&quot;)))
+a ={1,2,3}
+b={2,3,4}
+print(a.union(b))
+print(a.intersection(b))
+print(a.difference(b))
+print(a.symmetric_difference(b))
+print(a.issubset(b))
+a.add(5)
+print(a)
+a.remove(2)
+print(a)
+a.pop()
+print(a)
+c=set()
+c = a.copy()
+print(c)
+c.clear()
+print(a,b,c)</code></pre></div><details><summary>Show output</summary><pre class='out'>{1, 2, 3, 4}
+{2, 3}
+{1}
+{1, 4}
+False
+{1, 2, 3, 5}
+{1, 3, 5}
+{3, 5}
+{3, 5}
+{3, 5} {2, 3, 4} set()</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Find students who are in both of two classes.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="dict_method"><h3>Dictionary methods</h3><p>Key and value pairs: get, pop, update, copy and items.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">dic = {1:&#x27;a&#x27;,2:&#x27;b&#x27;,3:&#x27;C&#x27;}
+dic2 = {4:&#x27;d&#x27;,5:&#x27;e&#x27;,6:&#x27;F&#x27;}
+print(dic.get(1))
+print(dic.values())
+print(dic.keys())
+print(dic.items())
+print(dic.pop(1))
+print(dic)
+print(dic.popitem())
+print(dic)
+dic.update(dic2)
+print(dic)
+dic1 = dic.copy()
+print(dic1)
+dic1[7]=&#x27;g&#x27;
+print(dic1)
+for k,v in dic.items():
+    print(k,&quot;:&quot;,v)
+# dict1 = {}
+# n = eval(input(&quot;enter the range:&quot;))
+# for i in range(n):
+#     k = input(&quot;enter the key:&quot;)
+#     v = input(&quot;enter the values:&quot;)
+#     dict1[k] = v
+# print(dict1)</code></pre></div><details><summary>Show output</summary><pre class='out'>a
+dict_values([&#x27;a&#x27;, &#x27;b&#x27;, &#x27;C&#x27;])
+dict_keys([1, 2, 3])
+dict_items([(1, &#x27;a&#x27;), (2, &#x27;b&#x27;), (3, &#x27;C&#x27;)])
+a
+{2: &#x27;b&#x27;, 3: &#x27;C&#x27;}
+(3, &#x27;C&#x27;)
+{2: &#x27;b&#x27;}
+{2: &#x27;b&#x27;, 4: &#x27;d&#x27;, 5: &#x27;e&#x27;, 6: &#x27;F&#x27;}
+{2: &#x27;b&#x27;, 4: &#x27;d&#x27;, 5: &#x27;e&#x27;, 6: &#x27;F&#x27;}
+{2: &#x27;b&#x27;, 4: &#x27;d&#x27;, 5: &#x27;e&#x27;, 6: &#x27;F&#x27;, 7: &#x27;g&#x27;}
+2 : b
+4 : d
+5 : e
+6 : F</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Count the letters of a word with a dict.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="string_method"><h3>String methods</h3><p>Case changes, searching, replacing and slicing.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">str1 = &quot;abcdefghijklmnopqrstuvwxyz&quot;
+print(str1.upper())
+print(str1.lower())
+print(str1.strip(&#x27; &#x27;))
+print(str1.title())
+print(str1[6:11])
+print(str1.capitalize())
+print(str1.swapcase())
+print(str1.center(20, &quot;*&quot;))
+print(str1.count(&quot;l&quot;))
+print(str1.find(&quot;l&quot;))
+print(str1.replace(&quot;l&quot;, &quot;a&quot;))
+print(str1.split(&quot; &quot;))
+print(str1.splitlines())
+print(str1.startswith(&quot;H&quot;))
+print(str1.endswith(&quot;d&quot;))
+print(str1.index(&quot;o&quot;))
+print(str1.rfind(&quot;o&quot;))
+print(str1.isalnum())
+print(str1.isalpha())
+print(str1[14:5:-1])</code></pre></div><details><summary>Show output</summary><pre class='out'>ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+abcdefghijklmnopqrstuvwxyz
+Abcdefghijklmnopqrstuvwxyz
+ghijk
+Abcdefghijklmnopqrstuvwxyz
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+1
+11
+abcdefghijkamnopqrstuvwxyz
+[&#x27;abcdefghijklmnopqrstuvwxyz&#x27;]
+[&#x27;abcdefghijklmnopqrstuvwxyz&#x27;]
+False
+False
+14
+14
+True
+True
+onmlkjihg</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Reverse the string with a slice.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="reverse_num"><h3>Reverse a number</h3><p>A loop inside a class method builds the reversed number.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">class reverse_num:
+    def __init__(self,num):
+        self.num = num
+    def reverse(self,num):
+        rev = 0
+        while num &gt; 0:
+            rem = num % 10
+            rev = rev * 10 + rem
+            num = num // 10
+        return rev
+num = int(input(&quot;Enter the number:&quot;))
+a = reverse_num(num)
+print(&quot;The reverse of the number is:&quot;,a.reverse(num))</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>1234</code></p><pre class='out'>Enter the number:The reverse of the number is: 4321</pre></details><button class="try" data-in="1234&#10;">Try it</button><p class="task"><b>Practice:</b> Make it work for negative numbers.</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t4">Object oriented</h2><article data-id="class_and_object"><h3>Classes and objects</h3><p>__init__ stores data on each object. The last loop repeats forever until you stop it.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python"># class addi:
+#     def add(self,a,b=0,c=0):
+#         return a+b+c
+# ad = addi()
+# print(ad.add(1,2))
+class class_and_object:
+    def __init__(self,name,address):
+        self.name = name
+        self.address = address
+
+    def print_detail(self):
+        return (f&quot;Name:{self.name}\n&quot;
+                f&quot;Address:{self.address}&quot;)
+
+c1 = class_and_object(&#x27;John&#x27;,&#x27;TN-50&#x27;)
+c2 = class_and_object(&#x27;snowlight&#x27;,&#x27;TN-52&#x27;)
+
+print(c1.print_detail())
+print(c2.print_detail())
+
+while True:
+    name = input(&quot;Enter name:&quot;)
+    address = input(&quot;Enter address:&quot;)
+    c3 = class_and_object(name,address)
+    print(c3.print_detail())</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>Selva, TN-50</code></p><pre class='out'>Name:John
+Address:TN-50
+Name:snowlight
+Address:TN-52
+Enter name:Enter address:Name:Selva
+Address:TN-50
+Enter name:</pre></details><button class="try" data-in="Selva&#10;TN-50&#10;">Try it</button><p class="task"><b>Practice:</b> Add a way to leave the loop, such as an empty name.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="days_of_week_enum"><h3>Enum</h3><p>A fixed set of named values.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">from enum import Enum
+
+# Creating an enum class for days of the week
+class DaysOfWeek(Enum):
+    MONDAY = 1
+    TUESDAY = 2
+    WEDNESDAY = 3
+    THURSDAY = 4
+    FRIDAY = 5
+    SATURDAY = 6
+    SUNDAY = 7
+
+# Examples of using the enum
+def main():
+    # Accessing enum members
+    print(f&quot;First day is: {DaysOfWeek.MONDAY}&quot;)
+    print(f&quot;First day name: {DaysOfWeek.MONDAY.name}&quot;)
+    print(f&quot;First day value: {DaysOfWeek.MONDAY.value}&quot;)
+    
+    # Iterating through enum members
+    print(&quot;\nAll days of the week:&quot;)
+    for day in DaysOfWeek:
+        print(f&quot;{day.name} = {day.value}&quot;)
+    
+    # Checking if a day is a weekend
+    def is_weekend(day):
+        return day in (DaysOfWeek.SATURDAY, DaysOfWeek.SUNDAY)
+    
+    # Testing the weekend function
+    day = DaysOfWeek.SATURDAY
+    print(f&quot;\nIs {day.name} a weekend? {is_weekend(day)}&quot;)
+    day = DaysOfWeek.MONDAY
+    print(f&quot;Is {day.name} a weekend? {is_weekend(day)}&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div><details><summary>Show output</summary><pre class='out'>First day is: DaysOfWeek.MONDAY
+First day name: MONDAY
+First day value: 1
+
+All days of the week:
+MONDAY = 1
+TUESDAY = 2
+WEDNESDAY = 3
+THURSDAY = 4
+FRIDAY = 5
+SATURDAY = 6
+SUNDAY = 7
+
+Is SATURDAY a weekend? True
+Is MONDAY a weekend? False</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Add an is_working_day function.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="single_inheritance"><h3>Single inheritance</h3><p>The child class gets the parent&#x27;s methods.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">class one:
+    def one(self):
+        return &#x27;one&#x27;
+class two(one):
+    def two(self):
+        return &#x27;two&#x27;
+c = two()
+print(c.one())
+print(c.two())</code></pre></div><details><summary>Show output</summary><pre class='out'>one
+two</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Override one() in the child.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="multi_level_inheritance"><h3>Multilevel inheritance</h3><p>A chain of classes, each building on the one before.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">class one:
+    def print1(self):
+        return &#x27;one&#x27;
+class two(one):
+    def print2(self):
+        return &#x27;two&#x27;
+class three(two):
+    def print3(self):
+        return &#x27;three&#x27;
+class four(three):
+    def print4(self):
+        return &#x27;four&#x27;
+obj = four()
+print(obj.print1())
+print(obj.print2())
+print(obj.print3())
+print(obj.print4())</code></pre></div><details><summary>Show output</summary><pre class='out'>one
+two
+three
+four</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Print four.__mro__.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="multiple_inheritancce"><h3>Multiple inheritance</h3><p>One class with two parents.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">class Add:
+    def __init__(self,a,b):
+        self.a = a
+        self.b = b
+    def addition(self):
+        return self.a+self.b
+class multi:
+    def __init__(self,a,b):
+        self.a = a
+        self.b = b
+    def multiple(self):
+        return self.a*self.b
+class add_multi(Add,multi):
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
+    def addit_multi(self):
+        a = Add.addition(self)
+        b = multi.multiple(self)
+        return a,b
+cl = add_multi(1,2)
+print(cl.addit_multi())
+print(cl.addition())
+print(cl.multiple())</code></pre></div><details><summary>Show output</summary><pre class='out'>(3, 2)
+3
+2</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Print add_multi.__mro__.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="super"><h3>super()</h3><p>Runs the parent&#x27;s __init__ from the child.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">class person:
+    def __init__(self,name):
+        self.name = name
+    def hello(self):
+        return f&quot;Hello {self.name}&quot;
+class member(person):
+    def __init__(self,name):
+        super().__init__(name)
+cla = member(&quot;john snow&quot;)
+print(cla.hello())</code></pre></div><details><summary>Show output</summary><pre class='out'>Hello john snow</pre></details><button class="try" data-in="">Try it</button><p class="task"><b>Practice:</b> Add an id to member.</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t5">NumPy and Pandas</h2><article data-id="numpy_array"><h3>NumPy arrays and masks</h3><p>A list of True and False picks items from an array.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+arr = np.array([1,2,3,4,5])
+print(type(arr),&quot; &quot;,arr)
+# for i in arr:
+#     print(i)
+n = [True,True,False,True,False]
+x = arr[n]
+print(x)
+print(np.__version__)</code></pre></div><details><summary>Show output</summary><pre class='out'>&lt;class &#x27;numpy.ndarray&#x27;&gt;   [1 2 3 4 5]
+[1 2 4]
+2.5.3</pre></details><p class="task"><b>Practice:</b> Select items greater than 2.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="numpy_filter"><h3>Filtering</h3><p>Build a mask, then apply it.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+arrc = np.array([12,23,34,45,56])
+fil = []
+for i in arrc:
+    if i%2==0:
+        fil.append(True)
+    else:
+        fil.append(False)
+x = arrc[fil]
+print(x)
+print(np.__version__)</code></pre></div><details><summary>Show output</summary><pre class='out'>[12 34 56]
+2.5.3</pre></details><p class="task"><b>Practice:</b> Do it in one line: arrc[arrc%2==0].</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="numpy_random_distribution"><h3>Weighted random choice</h3><p>p sets how likely each value is. Your output will differ.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">from numpy import random
+a = random.choice([9,7,4,5],size=(2,5,4),p=[0.1,0.3,0.2,0.4])
+print(a)</code></pre></div><details><summary>Show output</summary><pre class='out'>[[[4 5 7 9]
+  [7 4 5 4]
+  [7 7 5 4]
+  [5 7 5 5]
+  [7 5 5 5]]
+
+ [[5 7 7 5]
+  [9 7 4 9]
+  [7 5 4 7]
+  [7 5 4 5]
+  [4 9 5 7]]]</pre></details><p class="task"><b>Practice:</b> Change p so that 9 appears most.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="test_sum"><h3>Matrix inverse</h3><p>np.linalg.inv finds the inverse.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+A = np.array([[4, 10, 30],
+              [10, 30, 100],
+              [30, 100, 354]])
+A_inv = np.linalg.inv(A)
+print(&quot;Inverse of the matrix:&quot;)
+print(A_inv)</code></pre></div><details><summary>Show output</summary><pre class='out'>Inverse of the matrix:
+[[ 7.75 -6.75  1.25]
+ [-6.75  6.45 -1.25]
+ [ 1.25 -1.25  0.25]]</pre></details><p class="task"><b>Practice:</b> Multiply A by A_inv and check the result.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="test_data_frame_creation"><h3>First DataFrame</h3><p>A dictionary of lists becomes a table.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import pandas as pd
+print(&quot;Pandas version:&quot;, pd.__version__)
+
+# Test DataFrame creation
+test_data = {&#x27;col1&#x27;: [1, 2], &#x27;col2&#x27;: [3, 4]}
+test_df = pd.DataFrame(test_data)
+print(&quot;\nTest DataFrame:&quot;)
+print(test_df)</code></pre></div><details><summary>Show output</summary><pre class='out'>Pandas version: 3.0.5
+
+Test DataFrame:
+   col1  col2
+0     1     3
+1     2     4</pre></details><p class="task"><b>Practice:</b> Add a third column.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="pandas_json"><h3>Custom row labels</h3><p>index names the rows.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import pandas as pd
+# x = pd.read_json(&quot;data3.json&quot;)
+# print(x)
+df = {
+    &quot;name&quot; : [&quot;John&quot;, &quot;sam&quot;, &quot;Athi&quot;, &quot;ram&quot;],
+    &quot;age&quot; : [28, 24, 32, 27],
+    &quot;city&quot; : [&quot;thiruvarur&quot;, &quot;delhi&quot;, &quot;nagapattinam&quot;, &quot;chennai&quot;]
+}
+x = pd.DataFrame(df,index=[&quot;one&quot;, &quot;two&quot;, &quot;three&quot;, &quot;four&quot;])
+print(x)</code></pre></div><details><summary>Show output</summary><pre class='out'>name  age          city
+one    John   28    thiruvarur
+two     sam   24         delhi
+three  Athi   32  nagapattinam
+four    ram   27       chennai</pre></details><p class="task"><b>Practice:</b> Select row two with loc.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="pandas_csv"><h3>Read a CSV file</h3><p>read_csv loads a file into a table.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import pandas as pd
+df = pd.read_csv(&quot;data1.csv&quot;)
+print(df)</code></pre></div><details><summary>Show output</summary><pre class='out'>Name  age  dept
+0   John wick   28    it
+1  Tony stark   32   cse
+2   John snow   35  mech</pre></details><p class="task"><b>Practice:</b> Print the average age.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="employee_salary_analysis"><h3>Salary analysis</h3><p>Save, load, filter, sort and average data.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import pandas as pd
+
+# Create sample data
+data = {
+    &#x27;Name&#x27;: [&#x27;John&#x27;, &#x27;Emma&#x27;, &#x27;Alex&#x27;, &#x27;Sarah&#x27;],
+    &#x27;Age&#x27;: [28, 24, 32, 27],
+    &#x27;City&#x27;: [&#x27;New York&#x27;, &#x27;London&#x27;, &#x27;Paris&#x27;, &#x27;Tokyo&#x27;],
+    &#x27;Salary&#x27;: [75000, 65000, 85000, 70000]
+}
+
+# Create a DataFrame
+df = pd.DataFrame(data)
+
+# Save DataFrame to CSV file
+df.to_csv(&#x27;employees.csv&#x27;, index=False)
+print(&quot;CSV file created successfully!&quot;)
+
+# Read the CSV file
+read_df = pd.read_csv(&#x27;employees.csv&#x27;)
+
+# Display the data
+print(&quot;\nReading the CSV file:&quot;)
+print(read_df)
+
+# Basic operations with the DataFrame
+print(&quot;\nBasic statistics:&quot;)
+print(df.describe())
+
+# Filter data (employees with salary &gt; 70000)
+high_salary = df[df[&#x27;Salary&#x27;] &gt; 70000]
+print(&quot;\nEmployees with high salary:&quot;)
+print(high_salary)
+
+# Sort data by age
+sorted_by_age = df.sort_values(by=&#x27;Age&#x27;)
+print(&quot;\nData sorted by age:&quot;)
+print(sorted_by_age)
+
+# Calculate average salary
+avg_salary = df[&#x27;Salary&#x27;].mean()
+print(f&quot;\nAverage salary: ${avg_salary:,.2f}&quot;)</code></pre></div><details><summary>Show output</summary><pre class='out'>CSV file created successfully!
+
+Reading the CSV file:
+    Name  Age      City  Salary
+0   John   28  New York   75000
+1   Emma   24    London   65000
+2   Alex   32     Paris   85000
+3  Sarah   27     Tokyo   70000
+
+Basic statistics:
+             Age        Salary
+count   4.000000      4.000000
+mean   27.750000  73750.000000
+std     3.304038   8539.125638
+min    24.000000  65000.000000
+25%    26.250000  68750.000000
+50%    27.500000  72500.000000
+75%    29.000000  77500.000000
+max    32.000000  85000.000000
+
+Employees with high salary:
+   Name  Age      City  Salary
+0  John   28  New York   75000
+2  Alex   32     Paris   85000
+
+Data sorted by age:
+    Name  Age      City  Salary
+1   Emma   24    London   65000
+3  Sarah   27     Tokyo   70000
+0   John   28  New York   75000
+2   Alex   32     Paris   85000
+
+Average salary: $73,750.00</pre></details><p class="task"><b>Practice:</b> Find the youngest employee.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="pandas_xls"><h3>Missing values</h3><p>fillna replaces empty cells. With inplace=True it returns None, which is why None is printed.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import random as r
+import pandas as pd
+# df = pd.read_excel(&#x27;data2.xls&#x27;, sheet_name=&#x27;Sheet1&#x27;)
+# print(df)
+df = pd.read_excel(&quot;health+.xlsx&quot;)
+df.fillna({&quot;age&quot;:r.randint(10,50)},inplace=True)
+x = df[&quot;weight&quot;].mean()
+y = df.fillna({&quot;weight&quot;:x},inplace=True)
+m = df[&quot;bp&quot;].mode()
+n = df.fillna({&quot;bp&quot;:m},inplace=True)
+h = df.loc[1,&#x27;height&#x27;] = 156
+print(df)
+print(y)
+print(n)</code></pre></div><details><summary>Show output</summary><pre class='out'>age     weight  height     bp
+0   25.0  68.000000   172.0  120.0
+1   32.0  75.000000   156.0  130.0
+2   40.0  82.000000   165.0  140.0
+3   22.0  60.000000   160.0  110.0
+4   29.0  70.000000   175.0  125.0
+5   35.0  90.000000   180.0  135.0
+6   28.0  65.000000   170.0  118.0
+7   45.0  73.526316   168.0  145.0
+8   50.0  78.000000   162.0  150.0
+9   31.0  72.000000   174.0  128.0
+10  27.0  66.000000   169.0  119.0
+11  38.0  80.000000   176.0  138.0
+12  41.0  88.000000   166.0  135.0
+13  23.0  59.000000   158.0  108.0
+14  36.0  74.000000   171.0  132.0
+15  14.0  69.000000   173.0  124.0
+16  34.0  77.000000   177.0  134.0
+17  26.0  64.000000   167.0  117.0
+18  48.0  81.000000   164.0  148.0
+19  37.0  79.000000   179.0  136.0
+     age     weight  height     bp
+0   25.0  68.000000   172.0  120.0
+1   32.0  75.000000   156.0  130.0
+2   40.0  82.000000   165.0  140.0
+3   22.0  60.000000   160.0  110.0
+4   29.0  70.000000   175.0  125.0
+5   35.0  90.000000   180.0  135.0
+6   28.0  65.000000   170.0  118.0
+7   45.0  73.526316   168.0  145.0
+8   50.0  78.000000   162.0  150.0
+9   31.0  72.000000   174.0  128.0
+10  27.0  66.000000   169.0  119.0
+11  38.0  80.000000   176.0  138.0
+12  41.0  88.000000   166.0  135.0
+13  23.0  59.000000   158.0  108.0
+14  36.0  74.000000   171.0  132.0
+15  14.0  69.000000   173.0  124.0
+16  34.0  77.000000   177.0  134.0
+17  26.0  64.000000   167.0  117.0
+18  48.0  81.000000   164.0  148.0
+19  37.0  79.000000   179.0  136.0
+     age     weight  height     bp
+0   25.0  68.000000   172.0  120.0
+1   32.0  75.000000   156.0  130.0
+2   40.0  82.000000   165.0  140.0
+3   22.0  60.000000   160.0  110.0
+4   29.0  70.000000   175.0  125.0
+5   35.0  90.000000   180.0  135.0
+6   28.0  65.000000   170.0  118.0
+7   45.0  73.526316   168.0  145.0
+8   50.0  78.000000   162.0  150.0
+9   31.0  72.000000   174.0  128.0
+10  27.0  66.000000   169.0  119.0
+11  38.0  80.000000   176.0  138.0
+12  41.0  88.000000   166.0  135.0
+13  23.0  59.000000   158.0  108.0
+14  36.0  74.000000   171.0  132.0
+15  14.0  69.000000   173.0  124.0
+16  34.0  77.000000   177.0  134.0
+17  26.0  64.000000   167.0  117.0
+18  48.0  81.000000   164.0  148.0
+19  37.0  79.000000   179.0  136.0</pre></details><p class="task"><b>Practice:</b> Fill bp with df[&#x27;bp&#x27;].mode()[0].</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t6">Charts</h2><article data-id="barchart_matplot"><h3>Bar chart</h3><p>One bar per category.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+x = np.array([&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;])
+y = np.array([10,20,30])
+plt.bar(x,y,color =[&#x27;red&#x27;,&#x27;green&#x27;,&#x27;blue&#x27;])
+plt.show()</code></pre></div><details><summary>Show output</summary><img alt="Chart made by Bar chart" src="data:image/png;base64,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"></details><p class="task"><b>Practice:</b> Add a title and axis labels.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="matplot_array"><h3>Line chart</h3><p>plot joins the points in the order given.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+x = np.array([0,6,1,5,2,4,3])
+y = np.array([0,20,40,60,80,100,120])
+plt.plot(x,y,color=&quot;red&quot;,marker=&quot;o&quot;)
+plt.show()</code></pre></div><details><summary>Show output</summary><img alt="Chart made by Line chart" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAAEjCAYAAAA7T9b/AAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAKxAAACsQBZm2C1AAALklJREFUeF7t3Ql4VNXZB/B/EISAgCA7YVUg7IssQRAUAVFABFFkqahQW+pHxSp+KOqntVYsrrW1opGyyaYWNLIIqCAgERABZVch7JvsKGvzPf97uMydJcuQSTJ37v/3PPdJMoTM3Amc9973nPO+cenp6ekQERHPKeC5MxYREYsCgIiIRykAiIh4lAKAiIhHKQCIiHiUAoCIiEcVzK/zLl++PGrUqJFfTy8i4glbt27Fvn37Qp5rvgUADv6pqame+AWIiOSXpKSkDJ9aKSAREY9SABAR8SgFABERj1IAEBHxKAUAERGPUgAQEfEoBQCR7Fi0CGjdGihVynzk1yIul2UAmDBhAmrWrInPPvvMOtWUlBQ0aNAAiYmJGD169MXTX7p0KVq2bImmTZvitddec/nbIuLAwb5rV4D7Vo4cMR/5tYKAuFymAYCD/bJly9ChQwecOnUK58+fx5AhQ7Bw4UJ89913mDZtGjZv3oxz587hgQcewIcffogVK1ZgxowZWL16tcvfGpELRowATp70fzv4NR8XcbFMA0CnTp3wr3/9C/Hx8dYpxsXFWQN8mTJlUKhQIZQoUQJFihTBN998g4YNG6JKlSooWLAgBg0ahI8//jjobUlOTrZ2pfHYv3+/i9828ZSNG0Of7qZNnnobJPZkGgA4uDsVKFAAFStWtB6aNGmSFQiqVq2KPXv2oHLlyhe/NSEhAbt37w56twYPHmyVf+BRrly52Hs3JTYlJoY+rzp1YvN8xTOynAMIZcGCBRgzZgz+/e9/W39csmRJHDt27OK38vNSnCwTiQWjRgHFigWfSbVqwNmzsXCG4lFhBwCmgEaOHImZM2ei2IX/FI0aNbLmCjgXQPPmzUOLFi08+pZKzGnfHpg1C2BRLV7YtGoF3H03MG0a0K4dkJYWc6cs3hBWNVBe2d96663W4D7iwgTYwIED0bZtW/Tr1w+dO3dG9erVsXPnTrzxxhveeAfFGxgEli3zP9ff/Aa45x6gSRNg3DigRw9vvBcSM+LS09PTszqbXbt2oXjx4tZk8Pr16/2+nRO/pUuXth776aefcPToUeuO4LLLLsv0x3IiWOWgxfV27gT69gWWLAEeegj429+Ayy93/WlJ7MhsrM3WHYBzgrdx48YZvjPcLyDiKQkJwBdfAM88A/z1r8DSpSY1pP8L4gJhzwGISICCBYG//AX49FMzH9C0KfDBB3qbJOopAIhESqdOwJo1wLXXAnfeCTz4IHDqVKR+ukjEKQCIRBL3ycyfD/zf/wH/+pepG7RlSySfQSRiFABEIo0LIDgnsGABsHcv0KwZMGVKpJ9FJMcUAERyS4cOAGti8S6gXz/ggQeAX3/NrWcTCZsCgEhuKl8emDvXTBK/+67ZRJZRbSGRPKYAIJLbChQARo40y0V//tlMEk+YkNvPKpIlBQCRvMKyEUwJcVfxwIHAffcFl5kWyUMKACJ5qWxZ4JNPgBdfBCZOBFq2BNaty8tXIHKRAoBIXmNK6LHHgC+/BI4fB1g4cexYIOuqLCIRpQAgkl+uu86khLiBbNAgWMXlGBBE8ogCgEh+YiHFmTOBV14Bpk8Hmjc3u4lF8oACgEh+i4sDHn7YVBQ9c8YsFR0zRikhyXUKACLRghPC334LdO0K/P73pumMo9OeSKQpAIhEkyuvNJVE2VCJqSGWkVi1KppeocQQBQCRaMOU0P/8j68DGUtJ/OMfSglJxCkAiEQr++q/Z09g6FCgd2/gyJFofbXiQgoAItGsRAlTSfStt0xjejabWb48ml+xuIgCgEi0Y0rod78Dvv7a9Btu2xZ49VWlhCTHFABE3IL9uL/5BujTB/jTn4AePYBDh9zy6iUKKQCIuMkVV5hKoiwtzYYzTZoAX33lpjOQKKIAIOI2TAndfz+wYgWsgMAqo3/7G/Df/7rtTCSfKQCIuFX9+iYI3HMP8L//C3TrBhw44NazkXygACDiZsWKmUqiTAstWmRSQqwyKpINCgAisYCVRDlBfNVVwI03As8/r5SQZEkBQCRWJCaapaIsLf3kk0CXLsC+fbFydpILFABEYkl8PPD228DkyaaUBFNCn38eS2coEaQAIBKL+vY1ReQqVAA6dgSeeQY4fz4Wz1RyQAFAJFbVqmXuAoYMAZ591gSCPXti9WzlEigAiMSyIkWAf/4TeP99c0fA3cTz5sXyGUsYsgwA77//Prp3744jF6oQrlmzBr1790avXr3wDVcdXLB9+3YMGDAAXbt2xfz588N4CSKS61hJlM1mqlUzk8MDBgBJSUCpUrDKTXMJqXhOwczO+M0338Ty5cuRlpaG06dP49SpU7j77rsxefJkFCpUCHfeeSdWrlyJYsWK4Y477sALL7yA2rVro1u3bkhJSUE1/mMTkehQs6ZpO9m/P/Dee77XlJpqupCx2mj79tHxWiVPZHoHcNttt2HcuHHWAE/z5s1Dx44d0bRpUzRo0MD689mzZ2Pt2rWoUKGC9WdVq1bFkCFDMJ0NrkUkuhQuDGzdGvyaTp4ERoyIrtcquS7TAJCQkOD3AngncM0111x8rFatWti2bVuGjwdKTk5GUlKSdezfvz/XT05ELvjlF3PV37lzxi0mN23S2+UxWc4BOBUuXBhnzpy5+BDTQvHx8Rk+Hmjw4MFITU21jnLlynnsrRbJY+npJuUzeLBZDsq8/65dQNWqoV9InTp5/AIlv4UVAOrXr2/NCdj4OR+rW7euNRcQ+LiI5INt24A//xnWMtDrrwdmzDAF41g47vvvTd2gC2ndi/j1qFH58GIlP2U6CRyoTZs2eOqpp/Dss8+iYMGC2Lp1K2644QbExcUhMTERQ4cOtdJCH330EZYuXZqf5yXiLSdOAB9+CIwbByxcCFx2GXDrrcCLL5oqocz92zjRywlf5vyZ9uGVPwd/TQB7TrYCAAf9kiVLWm/OrFmzMGPGDKSnp2POnDnW4E9jx461Bv6jR4/is88+uzhxLCK5hPX/uXyTgz4Hf07kcp3/K68A/foB5ctn/MQc7LlJTDwtLp0jeT7gRDDnAkQkTD/8YNI4PNLSgLJlzdLOgQNN7R8Rh8zG2mzdAYhIPjt6FODS6vHjAaZXCxUCuncH/v534JZbzNciYVIAEIlWLN722WcmxcOJ3FOngObNgTfegFXsjbX/RXJAAUAk2mzYYK70J00yyzYrVgSGDjUpHraBFIkQBQCRaHDoEDB1qhn4udSaq3Zuvx24915TxbOg/qtK5OlflUh+OXcO+PRTk+L5+GOAmyxZmO2tt4A+fYArr8yvVyYeoQAgkte++84M+izNwJaNLLny6KNms5Z240oeUgAQyQsHDgBTppiBn2WZ2brxjjtMXp9N3LlxSySPKQCI5BamdGbPNoM+d94y5dOuHfDuu7Dq85cokVvPLJItCgAikcR9lbzC56DPK/6DB4EaNYCRI02KhzX5RaKEAoBIJOzda5ZtchUPC65dcQVw550mxcOCbAXCqrsokicUAEQuFTdmpaSYq32u5mFtng4dgMceA3r1Cq64KRJlFABEwsEUD9fpc9Dnun32ymbZ5WefBX7zm4xr7YtEIQUAkezYudOkeDjws4Qyq+NyrT5TPFy7f6EqroibKACIZIRtFGfONIP+ggVmkGdLxWeeAXr0MEs5RVxMAUDEiSkeVtvkZO60acDx40C9eqZhClsqVqqk90tihgKACLGNol1j/8cfgVKlzLJNpnhYgVMpHolBCgDiXeG0URSJQQoA4i05aaMoEmMUAMQbQrVR/O1v1UZRPE0BQGIX2yi+/75ZxaM2iiJBFAAktqiNoki2KQBIbNi40SzdnDhRbRRFskkBQNzr8GFTjoEpHmcbRS7d7NRJbRRFsqAAIO6SWRvFu+4y6/dFJFsUAMQd1EZRJOIUACR6qY2iSK5SAJDoojaKInlGAUDyn91Gkat4Jk9WG0WRPKIAIPmHbRTfe8+s4lEbRZE8pwAgectuo8ir/blz1UZRJB+FHQD27t2Ld955B6dPn8a9996La665xnr5v/76K8aMGYPDhw9j4MCBqFmzZj6eluSrRYuAESNgbc5KTAReeME0T+GgP2WKaaPIfzdqoyiSrwqE8+zp6em48cYbUaFCBTRs2BCdOnXCsWPHrB/Rp08fnDp1Co0bN0b37t1xhP/JxXs4+HftCqSmmoGeH9koPSnJ5Pe5Vp91eTZvBkaOVA9dkXwU1h0Ar/LPnTuH37KKIoA333wT+/btw8GDB3H06FGM4FUf+H97M6ZOnYrf//73+Xhqki/4b+DkSf+n5iQv7wiZ51cbRZGoEVYAKFq0qJX24dV+iRIlUK9ePdSqVQtz585Fo0aNLp4U7wLmzZsXdJLJycnWQfv374+aN0EiiGmfUH76yZRnaN8euOEG4LrrgGLFIvjEIhKusFJAZ8+exaJFi5CYmGjl/tevX28N5LwriHO0zCtQoID1WKDBgwcjNTXVOsqVKxfuaxU3YM4/lIQEoHBh4JVXTGP1K680QeCJJ4BPP4XVnUtE8lRYdwAc/MuUKYNnOXkHWBO+M2bMQLt27bBhw4aLL5yfX3311Xl6IhIl2DydcwDONBCv9CdNMlf/p08DK1YACxfCmi947TUzSXzZZab3Lu8OeLRpAxQvHiUnJRKbwroDqF69Or7++msrvbN48WLMmTPHuhuoW7cuzpw5g/Hjx+Orr76yVgn17ds3Nt8xyRwH+VmzzKQvC7PxI7/m48S7gLZtgSefBObPNxPFnBT+85+BEiWAN94AbrnF/N1WrYDHHgNmzwYuLDYQkciJS+fSnjAwAHCgZzqod+/euPnmm62/fejQIbz00kvWZDAniZs0aZLpT01KSrJSQSJ+zp4FVq40dwe8S1iyxNxNFCgANGvmu0NgEClZUm+eSBYyG2vDDgCRogAg2cKAsGqVL2W0eLGZL2BAaNrUN6l8/fVmXkFE/CgASOzg4oJvvzUBgQcDwvHjABch8K6T8wdMNzEglC4dO+ctcokUACR2MSCsXu1LGX35pZkvYEDg0mR7UpkB4aqrYvd9EMmAAoB4B5vCr1njSxkxINi70hkQ7H0I7doBZcp4530Rz1IAEO9iQFi71v8Ogb2EqUEDX8qIAUF7UyQGZRYAwtoHIOI63F/AyWIew4aZ6qNsL2mvMmJ9on/8w5xWvXq+lBEDQvnyrjtdkXAoAIi3cPVQ48bm+OMfTUBYt86XMpo+nUWuzHtSt64vZcTUUYUK3nqvJOYpAIi3MSA0bGiOoUNNQFi/3neH8OGHwFtvmfeoTh1fyogBoVIlb7934noKACJODAicG+Dx4IOwKpmyzImdMpoxAxgzxvyN2rX97xAqV9Z7Ka6iACCSGS4n5dwAjyFDTEDYtMmXMkpJAd55x/wENrmxVxnxY5Uqem8lqikAiISDAYEVT3mw3wUDApvb2HcIrFv07rvmJ7IHgr0xjR+rVg3nmURynQKASE4wIHBugMcDD5iA8MMPvjsElroeO9Y8Q40a/ncI1avn5JlFckwBQCSSGBBq1TIHO+cxILAZjl3+esECYNw484zVqvkCAu8QGBAcfTVEcpsCgEhu4oDO3hg8Bg0yAWHrVl/KiIFhwgTzCjhn4EwZMYWkgCC5SAFAJC9xQOfAzuO++8wzb9vmu0NgQJg40TzOLmrOSWVOMisgSAQpAIjkN6Z+7r3XHJSW5rtD4OTye++Zx7nvwHmHwDSTAoLkgAKASLTh3MA995iDduzwDwgsX0HcmewMCJyIVkCQMCgAiEQ7zg0MGGAO2rnTBAR76enUqeZx1i5ypoxYykIBQTKhACDiNpwb6N/fHLR7t/8dAusZEaubMiDYQYGb2RQQxEEBQMTtODfQt685aM8eWH0Q7KWn779vHmf/A+cdQv36prWmeJYCgEisqVgR6NPHHLRvn3/KiAXuiB3SWPbankdgQTwFBE9RABCJdZwbuOsuc9D+/f53CCxwR+yhzIBg3yWwg5oCQkxTABDxGs4N9O5tDjpwAFi82KSMeMycaR6/8kr/OwT2UGCDHYkZCgAiXle2LNCrlzno55/NHYK9yuiRR8wO5pIlgeuv93VNa9JEAcHlFABExB/nBnr2NAcdOuS7Q2BQGD7cBIQSJUxAsFNGbLtZUEOKm+i3JSKZ49xAjx7moMOHgSVLfCmjESNMJ7XixYG2bX2Tys2aAYUK6d2NYgoAIhKeUqWA7t3NQUeOmIBgp4wef9wEhCuuANq08aWMrr1WASHKKACISM5wsrhbN3PQ0aPA0qW+fQhPPgmcPw8UK2YCgp0yat4cuPzynD235IgCgIhEFieLb73VHHTsmAkI9h3C00+bgFC0KHDddb6UUYsWQOHCkX0tkikFABHJXZwsvuUWc9Dx48BXX/nuEJ55Bjh3DoiPB1q39qWMWrZUQMhlcenpnM7Pe0lJSUhNTc37JxaR6HLypH9AWL4cOHsWKFLEBAQ7ZdSqlXlMwpLZWHtJhUBWrFiBDz74AEc4+eOwZMkSpKSk4JdffgnrBYqIh3FuoFMn4PnnzWQyVxnNnw88+qgJBHyc5So418CPvGP44gvg11/93zSmmBgwOEnNj/xaMhX2HcBzzz2HNWvWoE6dOpg9e7Z1FV+4cGE88sgj2L59O2rVqoXPP/8cX375JS7PZIJHdwAiki28oGS2wC5ux8/PnDETyElJ5g6Bgz4nm50Xnwwss2aZP/ewzMbasOYADh06hPnz51uDO11//fXWoF+iRAlr0F+1ahXi4uIwfPhwfPjhh+hrVycUEblUnCzu0MEcxCv/r7/2BYQXXzQBIRBTS9yjsGzZpT5zzAsrBfTtt99aV/73338/2rRpg7S0NOuKf926dWjVqpU1+FO7du2wevXqoDcvOTnZikY89rMglYhIdnG6kv2T580z6Z01a0z7zFCDv23Tpuz+dE8K6w7gwIEDmDp1qnUXkJCQgB49eqBevXo4fvw4ijJKX8DPj3HpV4DBgwdbBzEIiIiEdPo0sH49wAtJHhzs+ZF7DIjpH/Yz4JzAsGHAmDHm+wOxTaZkKKwAUKlSJevq3h68e/fujeXLl6N9+/bW3YBt27ZtVoAQEcnSwYNmgLcHeQ70GzaYpaHE2kQsPMeLR1Yk5eeJif67ivl4166w0j42zgGMGpXl03tZWAHg2muvxZYtW6z0TtmyZa2VQK+99hqaNWuGzZs34/vvv0f16tUxZswYTJgwwcvvq4gEYnmIH3/0H+g56LPHsa1WLTPIs5kNB3oe7HiWVStLTvRywpc5f6Z9eOXPwd/jE8BZCSsAFCtWzBrYH3roIZw6dQoPPPCANRFMU6ZMsVYCcQnon/70JyQyQouIN3E1zvff+6dw1q4FTpww7wc3fbEDGXcLc5DnoM+vWVDuUnGw14RvWMJeBhopWgYqEiP27vXP0zOFs3mzKQhHFSr4rubtFA6v9NVcJk9EbBmoiHgYc/Ic2J25en7OnsPE9pG882dfgPvu813ZsyWlRKWwUkAi4hGs18OUjXMVznffAadOmTeAqRr2DGZbSTuF06CBSe2IaygAiHgZ19ZzEta51JKfc7LWVqWKGeS7dPGtwqlRQw3jY4ACgIhXcMPUxo2+q3p70GfLR2I7R66tZ83+Bx/0XdmzI5jEJAUAkVjEgmp2rt7+uG6dKa5GrJ3DCdl77vEN9HXrqvyyxygAiLgZUzhbtwancLZv951VzZpmkO/Vy5fCYVonq7X1EvMUAETcghOwXFvvXIXDiVq77Aq7aXEtPUsr25uoOFHLhiwiISgAiEQjFksMTOEwf89WilS2rBnkf/c7XwqHu1+ZxxfJJv1rEclPHNB/+CE4hbNnj3lVTNPUrm0G+f79fVf23FylFI7kkAKASF5hoTKupXeurWcKx25iwoq6nJjt0cM30HNtPYuaieQCBQCRSOPELK/gA0sZb9kC68+ocmUz2LOUsb2R6uqrVR5B8pQCgEhOcFklq08GbqRiiWNivRsur2zZEvjtb32DPXP4IvlMAUAku9iMJLA8AlflsHkJcbUNr+bZCtVehVOvHlCkSHafQSRPKQCIBGKahuvoA1M4XG9vq1bNDPLduvnW1levrolZcRUFAPE2u/VgYIXLI0fM++JsPfjQQ2bQ59p67qQVcTkFAPGOn38OLmXMPrKBrQfvv9+XwglsPSgSQxQAJPawEclPPwWncJytB6+5xgzyd93lm5jlyhytrRcPUQAQd7NbDwaWR7BbD3IClikbth60u1HltPWgSIxQABD3YOvBwFw9l2A6Ww9ykLdLGfMKX60HRTKkACDRh+UR2HowcG29s/Ug695wgL/3XnNlz4PlEUQk2xQAJH/ZrQedV/ZcW//rr+Z1XXGFGdzZetBO4aj1oEhEKABI3uDa+l27grtRsRCajTXqOcjffLNvFY5aD4rkGgUAiTyWR9iwITiF42w9yB2y110H/OEPvhTOVVdF/rWISIYUACRn7NaDzhQO19az/yxdeaW5mmfrQTuFo9aDIlFBAUCyhymcbduCUzhpab6/b7ce7NnTl8JR60GRqKUAIMHYepANxJ2rcHiF72w9yInYjh19m6i41r5kSb2bIi6iAOB1Bw74r63noJ9R60E7haPWgyIxQQHAK7i2/scfg8sj7N5t3gG79SAHebv1ID+vWFHlEURilAJALHK2HrQnZwNbDzJlc9ttvhQOyyOo9aCIpygAuJmz9aBzFY6z9WClSmaQZ+tBO4Wj1oMiAlx6ADjOHZwAihcvfvGNPHHihPV4RaYNJHsWLQJGjDB5d5YeHjUKaN8++O+yZLHdetA5OcscPtmtB1u0UOtBEcmWS7oDOHnyJBo2bIiePXvi1VdftZ5o7NixeP3111G+fHmUK1cOEydORJxK62aOg3/XrrBSNpSaar6eNs20F3QO9IGtB3k1f/fdvhRO/fpqPSgiYbmkAPD000/jOu7ivIBX/S+99BJWrlyJokWLon///pg/fz46d+4c1ovxHF7524O/jV+zzaDNbj3IwGD3mVXrQRGJgALh/oxVq1Zh06ZN6Nev38W/unr1arRq1coa/Il3Bl9++WXQj05OTkZSUpJ17N+/P9ynjj1M+2SmdWu+maY2Trt2sNI7DAi6sxKRCAjrDuD8+fMYNmwYxo8fj/Xc7n/BwYMHUbp06Ytf83M+Fmjw4MHWQQwCnsecP9M+gbh7lpusWBJ50iTA+V4yyLLGfe3a/gfX5qtPrYiEIawA8M9//hMJCQnYvn07vvvuO+zcuRPbtm2zcv7OK3p+zsckC5zwdc4BEJdiTpzoPxHMImpc2cOAYB+cEP7kE1/ZZCpTJjgwMFCw/WF8fFavRkQ8JqwAULZsWVSuXBmffPIJtmzZgh07dmDjxo1o3749VqxYgcOHD6NUqVKYPHkyhg8f7rG38hJwtc+sWWYVEAd0XsWHWgXEu6tWrczhxE5Y3MjlDAz8fMkSE0S4+YuYMqpaNXRwYEqJK4hExHPi0tO5mDx8H3/8MRYtWoSXX37Z+sszZ860Jofj4+PRrl07jB49OtMfyhRQaqj0h0QGq3Fu3RocHBho9uzxPcfll5s7hFAppbJlNd8g4nKZjbWXHABCYSw5d+4cChUqlOVbpgCQj7iHI1RKiXcPdsE3YnG3UIGBcxDs1CUiUS+zsTasFFBWuO4/O4O/5DNu3mvWzBxOvBnk6qzAuYZVq4Dp02E1erFxh3Go4MAOXtm4ABCR/BfRACAux7mC8uXNcf31/ifDncjbtwcHh7lzgbff9n0v5xPYFyBUcGDQ0BJWkaihACDZU7CgGdh5dOni/3fYwJ29fQPvHCZMAH7+2fe9XMIaKjDwMXYOE5E8pQAgOcclpqwmyiMQA4BzvoGT0NwAl5Liv4SVE87O4MAVUfyaheuKFMn5axSRIAoAkrvY6J1H4MY/LmHdtct/XwPvILiDfPx4WH9OTBlxqWqo4MANc1rCKnLJFAAkfxQoAGsA53HTTf6vgUtYf/opODh88AGwd6/vewsXDl7Cat85cFOc5htEMqUAINGHexNYJoNHIC5TtVNKTCfZ8w4LFsBa3mrjnEKouwYuYVXjGxGLAoC4C8tkX3utOZy4hHXfvuC7hpUrTXlt5xLWypVDBwdWWdUSVvEQBQCJDUz3VKhgDlZOdeIS1rS04OAwezYwZozvO+2VTvadg51O4tfqjSwxSAFAYh8Hdq4m4nHLLf7n+8svviWszpTS0qXA4cO+72XaKKOUkpawikspAIi3cW9Co0bmCMQlrJxjcAYGlkH/6CPg1Cnfd7PybUZLWDlRLRKlFABEMsLlq2zKw8OJS1R37gwODgsXAuPG+ZawcqWTcwmrM6XE1U/8c5F8pAAgEi4O3CyvzYONe5xOn/YtYXXeObCWEiepbdzc5qzC6gwODDxawip5QAFAJJKY8qlb1xyBjh41S1idgYEppnnzgBMnfN/Nzm6hUkoMGFrCKhGkACCSV1heu3lzczhxCSs3uAXONyxfDkyZAmsVky0hwRccnHcNXMLKyW6RMOhfjEh+Y7qHy0x5sEucEwf/bduC7xrYDvStt3zfaa904p2DMzDway6NVUpJQlAAEIlmHNiZ+uHB/tFOJ0+aJayBKaXFi4EjR3zfyeY9ofY2cFc070rEsxQARNyK8wGNG5vDiSklLmENDAzffw/MmAFrotrG3g+hggPLfmsJa8xTABCJNUz3sBgejzZt/M/u/HmzhDUwOHz+OTB2LKzgQVzpxHmFUCklzkNoCWtMUAAQ8RKWz+beBB6dO/ufOTe3sQprYHDgRDRbhdq4hJXpo8C5BgYLLmEV11AAEBGDA3u9euYIxDkFZ8c3+/M5c2DNRdhKlw5918A5DO66lqiiACAiWWO9o5YtzeHElNHu3cHBYdky4L33/JewcvdzqJQS70a0hDVfKACIyKXjfAPLa/O48Ub/n8MS3Fu3BgcH1lJiNzgbS3CzUF+o4MBJai1hzTUKACKSOziw2yuMAnHns7NXtJ1SWrQI1o5pW/HioQMD5yDYG0JyRAFARPIe9yY0bWoOJ6aUDhwIvmtYswZWS1C2C7Vxg1uoiWguYWVXOcmSAoCIRA+me1hem0fbtv6vi0tYt28PDg7z5wPJyf5LWGvUCB0cmKrSEtaLFABExB24hJUDO4+bb/Z/zb/+Cvz4Y3BwmDQJOHjQ973x8RkvYeUKJo9RABAR9+PA3qCBOQIdOhR6vmHWLFgd4WzcwxAqpcQlrPz5MUgBQERiG6/sW7UyhxMb+4Rawsp2oBMnwko5EdNSXMIaKjhwCSvvTFxKAUBEvIlzASxrwaNDB//3gJPNoZawspYSg4aNk81cwhoqOHAeI8qXsCoAiIgE4sDOQZ1HoOPHg1NKLJ/BekrHjvm+m5VWnY197M+5hJXLW7PCJbEjRgAbNwKJicCoUcHlwnMo7ACQkpKCxx9/HOfOncOgQYMwfPhw6yUsXboUDz/8MM6ePYuBAwdi2LBhOXxpIiJRiIN3s2bmcOISVtZMCiyZsWoVrJag3Bhnq1QpdHDgElbun+Dgz/LfdpmN1FTzNectAntG5EBcerpd/i9r58+fR7Vq1bB69WqULFkSrVu3xuTJk1GzZk00btwYc+fORcWKFXHTTTfh9ddfR5MmTTL8oUlJSUjlSYmIxDrOJ6SlBQcH3jlwaauN8wkMAtwL4ezpYEtKglVmIwyZjbVh3QHExcVhxYoVKMMys+BGvBIoUqQIvvnmGzRs2BBVOFECWHcGH3/8cVAASE5Otg7a76wuKCISy+yBnYN7ly7mTLl0lUFhwwZgwQJY+xm4O5pHRhgwIiisAFCgQAHrCp8mTZpkBYKqVati1apVqMwNFhckJCTgq6++CnqZgwcPtg5iVBIRiVlM33CAZ0tP+yM/t4/Ai2Cmlho1Mn0Y2A+afaIDhZqTyIGwAoBtwYIFGDNmjJXyIaaDjjkmP/h5qVKlcvCyRESiHOsZhRrY7ceYxnFiRVUO7lw62rq1+dw++Bj/3F41FDgHQOwAx4ngCAo7ADAFNHLkSMyePRvF+ILAoNUIQ4cOtSaGCxYsiHnz5qFjx44RfJkiInmMF7XOAT5wsGfbTSfuN+BAzkGdZSycg7s9wGcXJ3o54ctVQEz78Mo/F1YBhTUJzCv7q6++Gi1atLiY8uGKn7Zt2+Kvf/2rdWdQvXp17Ny5E3PmzMFlmWyQ0CSwiOQrVh3NKD3DwZ47iJ24Uzjwqt05yEdpddKITQLHx8dbg7yTPfH7xBNP4O6778bRo0etO4LMBn8RkVzFxY1cRZNZiiZwlU3ZsmaA58aum24KHuxZwTTGhJUCKlSokLXcMyNcDioikus4wB8+7JtQDXUl79yURWwuw1QMN2SxH7Kdj7c/Xkhpe0lYAUBEJE9wgGeOPbMUDXfkOrE/AAdz9jS+9VZfPp6PVa2qnsQhKACISN7jAM8yzc5lkYGDvbPZPHH3LAfzhg2B7t39UzQc4NnUXsKiACAikWeXRXAO8IH5eG6EsnH5oz3As4LA7bf7p2i4yVQDfMQpAIhI+FhKed++zFM0p075fi4rb3KzKK/gmzcH7rjD/wqeA7zaOOY5BQARCcYBnjtRM0rR8Gr+9Gn/AZ6DOAd41t3v08d/HTxLLmuAjzoKACJexOJke/b4BvjA9AwLlDkbsHNPjz3AX3cd0K+ff4qGV/esYimuogAgEos4wO/aFTpFw8GeA7yzPHHBgmalDK/g27XzX0HDx5if5/dITNFvVMSNzp3zDfChJlp37ID1PTZendtlCm64IXiTEwd4F7c2lEujACASjXh1vnNnxika/pnds5aYX7cHeNbhcpYo4Oes4suJWBEHBQCR/MD8Oq/SMypVwAGeE7G2woV9gzrryduDvT3Qc5erBngJkwKASG7gChkO8Bmtg2d+3tmMLz7eN8BzF2tg0TE2GNcALxGmACByKbjGnROp9gAfeCXPFTbOAb5oUd+gftttwSkaFiKza8GL5BEFAJFQ7HZ9GaVoOMA7sVKkfdXOZuGBKRqWEtYAL1FGAUC86ZdfgvPvzsGeu1yd2K6vRg0zsLdoEZyiYTMQDfDiMgoAEpsC2/UFXsmHatdnX7WzX3XgKhpnuz6RGKEAIO7EUsCZlQpmpUkn9qi2B3W263OmaMJt1ycSIxQAJDqxXV/gVbvz64za9XEwZz/VwFU0UdquTyQ/KQBI/mA7voxW0PDxUO36OLiz61yHDsENt5mjF5GwKABI5Dnb9WV0Fc8rfCeuc+dVu92uLzBF48F2fSK5TQFAwscBnimYzLo5ZdSuLzER1k5WZ4pG7fpE8oUCgAQLbNcXai18YLs+1prhoN6gAdCtm3+pYA7w3OkqIlFFAcCL7HZ9GW1y4pU918nbAtv19egR3M1J7fpEXEcBIBZxgLfb9YWaaOXAH9iPlR2beAXPXay9eqldn4gHKAC4UWC7vlATrYHt+uwBvmVL4K67/FM0atcn4kkKANHIbteXUYqGj2fWrq9vX/8reLXrE5EQFADyAwf43bszLhWcWbs+7mIdMMB/HTwHeLXrE5EwKQDkBme7vlBX8aHa9dn9WJ3t+uy18GrXJyK5QAHgUtjt+jJK0XCAz6xdX2Cp4AoV1I9VRPKcAkAoHOAz6+aUWbu+zp2D69BwgFc3JxGJMt4MAM52faGu4pmfd/Zj5SYm+6rd2a7Pfkzt+kTEhSIWALZv344nnngChw8fxrBhw9CpU6fceTsWLQJGjAA2boRVVmDUKFP90YkDvLNdX+BaeA7wmbXrC0zRqF2fiMSgiAWAO+64Ay+88AJq166Nbt26ISUlBdU4kEYSB/+uXXGxDEFqKqyUS+/eZkC3B/rAdn0sJGZ3c7r99uAUTZky6uYkIp4TkQCwdu1aVKhQAR07drTewCFDhmD69OkYPnx4ZN9QXvkH1qDhevipU4H69c3A3rx5cDcntesTEQkSkQCQlpaGa6655uIPr1WrFmbMmBH0ZMnJydZB+/fvD//XwbRPKCVLAmvXhv/zREQ8rEAkzr1w4cI449iZevr0acSHqP44ePBgpKamWkc5TpyGizn/UOrUCfcniYh4XkQCQN26dbFy5cqLb+by5ctRnymZSOOEb2BjEH7Nx0VEJCwRSQFVqVIFiYmJGDp0qJX++eijj7B06dKwXki2cLXPrFlmFdCmTbCu/EOtAhIRkSxFJADQ2LFjrYH/6NGj+Oyzz1Ast1r4MQgsW5bliYmISOYiFgAuu+wy9GIdeRERcYWIzAGIiIj7KACIiHiUAoCIiEcpAIiIeJQCgIiIR8WlpzvLYuad8uXLowYLtF0ilpK4pN3EUSrWzod0TtFPv6Pol9Pf0datW7Fv376QJ5pvASCnkpKSrJISsSLWzod0TtFPv6Pol5u/I6WAREQ8yrUBgIXlYkmsnQ/pnKKffkfRLzd/R65NAYmISM649g5ARERyRgFARMSjFABERDxKAUBExKMiVg46r+zYsQP/+c9/rCb0d955JwoUcH8M++9//4spU6ZYfZVbtWqVV29lrjly5Ajee+896+cPGDAAJdmz2eW452ThwoWoU6cObr/9dsTFxbn8jIx169Zh9erV6N+/v+vPZ+LEiTh27Jh1HsWLF8c999zj+nP69ttvsWDBAjRs2BBdunSJ+Pm4avQ8cOCA9SaUKFECixYtwh//+MeIvyF57ZdffkHXrl3xzjvv4JNPPsnrp4+4c+fO4YYbbsDJkyeto3379laAc7MZM2bg4YcfRkJCAsaNG4fnn3/ezadz0dmzZzFo0CD85S9/iYnzefrpp3HFFVdYR641pMpDX3zxBR555BFUqlQJr776Kj744IPIPztLQbjF6NGj01955ZWLL7dx48bphw4dcsvLD+nAgQPpixcvTp80aVL6k08+6epzoX379lm/J1urVq3S9+7d6+rz+vrrr9O3b99uncOyZcvSu3bt6urzsT3//PPpr776anpiYqLrz+fgwYPprVu3dv15OHXp0iV9x44d1kMc57744ouIn5+r7gDWr1+P5s2bX4yCjRo1wg8//BD5qJiHypQpg7Zt2+bhM+Yu1md69NFHrSfZsmULzp8/b9V9crOWLVta5/X222/jmWeewYMPPujm07Hw/828efPwhz/8wfXnQmlpadi1axduuukmqz95SkqK68+L5/P6669b41yfPn2sfuuR5qoAcPr0aRQqVOjie8DP+ZhEn59//hl9+/a1UluxgDUT2e+a/+Z27tzp+lMaOnQo/v73v1utXGNB/fr1rV7kzJczlcrds0xButmGDRusecG1a9fitttuw/DhwyN+Oq4KANWqVbOuKm2bN2+2HpPocuLECWuidNSoUWjSpEl0vbhLsHfvXhQsWND6Dzht2jQ899xzl/BTosecOXOsu2kGZ86j8fxGjx4dPS/wEnDu6aqrrrIm5zlo8nB7oObYxoUuxADAgBBprloFxJUKnNlnymTlypUoXLgwqlSpEun3RHLgzJkz6NmzJ7p3726V+/7xxx9RsWJFFC1aNAc/NX8x7RMfH29NBH/66aeuT2m1aNEC06dPt95U3kHPmjULt9xyS/6+yTnElBZXnE2dOhWbNm2ySihfffXVOfyp+euuu+6yJrZ5t/biiy+ic+fOEX9BrqsFNHfuXCQnJ1vLQJ999lkr6seCJUuWYPfu3dYv3c34H/Gpp57yO4URI0agcePGrj0tphL4H5AXHTVr1sTjjz+OypUru/Z8nLgSiL+fl19+2fXnw9Va48ePR+nSpTFy5EjXBwAGZ/67W758uVUS+rHHHsPll18e0d+T6wKAiIhEhqvmAEREJHIUAEREPEoBQETEoxQAREQ8SgFARMSjFABERDxKAUBExKMUAEREPOr/AVE72g5W+AjrAAAAAElFTkSuQmCC"></details><p class="task"><b>Practice:</b> Sort x first and compare.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="matplot_chart"><h3>Histogram</h3><p>Shows how values are spread.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+x = np.random.normal(170,10,250)
+plt.hist(x)
+plt.show()</code></pre></div><details><summary>Show output</summary><img alt="Chart made by Histogram" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAAEjCAYAAAAxP7roAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAKxAAACsQBZm2C1AAAFENJREFUeF7t3QdwVNXbx/EHQ1PpYhCUolgQRSKCBI2BUVA0EJWqdCXYcNQBFGSCgBUFBaUqQXBkbDSpithoGoQAESECMhSJQAABJYFIue88553sQOKfDRHI3n2+n5k7bC7J7j7n3v3t2XPuvVvE8zxPAABh77ywrxAA4BD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGBE0XNVZ6VKleTyyy8/Vw8HACZt3rxZdu3a9a+1n7PA17BPTk42uQEA4FyJjo7+nw/FkA4AGEHgA4ARQYd0dDzohx9+CDRHo0aN5IorrnA/6/q0tDRp2rSpVK9e3UiTAYA/Be3hz5gxQ+bNmyd79uxxS3Z2tqt0/PjxMnjwYDl06JDEx8fLhg0b/NkCAGBE0B7+1q1bpXPnztK8efOTmmTYsGGyYsUKKV26tFx22WUyatQoeeedd4w0GwD4T9Aevgb+6NGjpV69evL444/L4cOHZf/+/VK2bFkX9kpnhdesWZOn+qSkJPd/umRkZPivdQAgjAQN/DfeeMP13pcsWSJZWVkyYsQI92+JEiUCzVCyZEnJzMzM0ywJCQnuUExdIiMjw6jZAMB/ggZ+5cqV3YTsBRdc4IZ2UlNT3UlU6enpgWo3bdok1apV81/1AGBI0MB/8MEH3QStnrn13nvvSUxMjERERMgtt9zi1h88eFCGDBkiHTp0MNRsAOA/QQNfQ16Hc9q0aSNRUVFuHF+NGTNGUlJSpGXLltK4cWNp1aqV/6oHAEOKnKuvONSJWy6tgNNVo9/c0/2TM2rLkLgzen/A2XaqrA3awwcAhAcCHwCMIPABwAgCHwCMIPABwAgCHwCMIPABwAgCHwCMIPABwAgCHwCMIPABwAgCHwCMIPABwAgCHwCMCPol5oBlhXl5Zi7NjDONHj4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARBD4AGEHgA4ARRY3UCfhOjX5zC/U5bxkSV6iPjzOPHj4AGJHvwM/OzpYDBw6c1CxHjx6V9PR0I00FAP6W78Bv1aqVtGjRIlBtcnKy1K1bVx599FFp0qRJnjcDAEBoyVfgf/rpp1KqVKmTnvkzzzwj06dPlzlz5rg3grFjx4ZWZQCAkwQN/P3798ubb74pr7zySuAPDx06JJmZmXLNNde4da1bt5aFCxfmadqkpCSJjo52S0ZGBk0PAIUoaOD37dtXBgwYIKVLlw48zT179kiFChUCP1900UWye/fuPGUkJCS4oR9dIiMjC7FMAMApA//HH3+UlJQUF+7Lli1z4/Rr166Viy++2IV+Dg17Ah0AQtspA//IkSNy2223ydSpU2XWrFmyd+9eWbJkiZQsWVLKly8vqamprrqPP/5YmjZtGtqVAoBxpzzxKjY21i1KD79cv369OypHjRo1Srp16yZlypSRcuXKyUcffWS8KQEgtOX7TNtLL71UFi9eHKgmKipKVq1a5SZwzz///NCuEgAQfNI2GMIeAPwh6FE6AIDwQOADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYETTw16xZI82bN5eoqCjp27eveJ7nmmbv3r3Svn17adCggbz00kuB9QCA0BQ08Lt16yYDBw6U5ORkSUtLk+nTp7tKHn/8cWnVqpVbv3HjRvnkk09Cs0IAgBM08FNSUqRRo0ZSsmRJKVeunBQvXlyOHj0qK1eudD38iIgI6d27t0yZMoUmBYAQVjQ/z23OnDnSp08fqV+/vsTFxcmOHTukSpUqgT+tUaOGbN++Pc9dJSUluUVlZGTk56EAhIga/eYW6jPZMiSuUB8/HAXt4Ssdw581a5ZkZ2fLhx9+KKVKlZKsrKxAe+htXZdbQkKCG/LRJTIyMhzbDwB845SBrwE/dOhQN2xz9dVXS4cOHeSbb76RsmXLysGDB2Xfvn2u0EWLFrlJXQBA6DrlkE6JEiVk6dKlsmzZMqldu7Ybpx89erSrJjExUeLj413v/7PPPpOZM2eGbpUAgOBj+DNmzJDFixe7MfhHH31ULr30UtdsnTp1knr16smGDRtcr79ixYo0JwCEsKCTtkWKFJHY2Nh/LUF7/boAAEJfviZtAQD+R+ADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYQeADgBEEPgAYEfRMW6CwL5ML4Myghw8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARhD4AGAEgQ8ARvCdtj7Ad8oCOBPo4QOAEQQ+ABhB4AOAEQQ+ABhB4AOAEQQ+ABhB4AOAEQQ+ABhB4AOAEQQ+ABhB4AOAEUGvpfPPP//I+PHjZdOmTRIfHy9NmjRxTeN5nkyaNEnWrVsn9913n9x6661GmgwA/CloD//pp5+W9evXS7NmzaRXr16yfPlyV+mgQYMkOTlZ7rrrLundu7f89NNP/mwBADAiaA//+uuvl+7du0vJkiUlNTVVVq9eLfXr15fJkydLWlqaFC9eXIoUKSLjxo2Tm2++2UizAYD/BO3h9+zZ04V9VlaWTJs2Te68807Zs2ePREZGurBXdevWlQ0bNuSpPikpSaKjo92SkZHhv9YBgDASNPDVsWPHpFOnTvLkk09K9erV5fjx465Xn0Nv67rcEhIS3LCPLvoGAQAoPPkK/Mcee0waNmwoXbt2dc9Uw3vHjh1y9OhR9/PatWulZs2ahVcFACCooIH//PPPy7Zt2yQmJkaWLl3qjtbRHv39998v/fv3l5SUFElMTJQePXoEfTAAQOEJGvjFihWT2rVry9SpU92ycuVK92yHDh0qVapUcYdsauDHxsYWXhUAgKCCHqXz4osv/uudREREyDPPPBP0AQAAoSFoDx8AEB4IfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACOKGqkTgM/U6De30J7xliFxhfbYZxM9fAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgsAHACMIfAAwgjNtASCXwjzLV52tM33p4QOAEacV+GvWrJFdu3YFmiY9PV0WLlwomZmZRpoLAPwrX4F/+PBh6dGjh7Ro0UKmTp3qqp01a5bEx8fLjBkzJCYmRnbs2OHfVgAAA/I1hr9x40Zp0qSJ1KpVK9AkiYmJsmDBAqlUqZJMnDhRRo4cKa+++qqBJgMAf8pXD79OnTrSsWPHQIUHDx6UokWLurBXzZo1k+XLl+dpgaSkJImOjnZLRkaGP1sIAMJEvgI/t/3790upUqUCq8uUKePW5ZaQkCDJycluiYyMDJMmAwB/KlDga8/+xDH77du3S+XKlf3ZAgBgRIECv1ixYnL11Ve7MXw1duxYuffee400GQD402kFfrly5aRs2bKu0nHjxsmwYcOkQYMGEhERId26dfNnCwCAEfk6SidH9+7dA7erVq0q8+fPN9JMAOB/p9XDBwD4F4EPAEYQ+ABgBIEPAEYQ+ABgBIEPAEYQ+ABgBIEPAEYQ+ABgxGmdaWtZYX/HJQD8V/TwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAIAh8AjCDwAcAI33ynLd8pCwD/DT18ADCCwAcAIwh8ADCCwAcAIwh8ADCCwAcAIwh8ADCCwAcAIwh8ADCCwAcAIwh8ADDiPwe+53lGmgoA/K3Agf/bb7/JrbfeKjfddJN07dpV/vnnH3+3BACEuQIH/hNPPCFvvPGGrFy5UipVqiTvv/9+mDcVAPhbEa8AYzLam7/hhhvk119/ddWvX79e+vTpI7Nnzz6pNZKSktyi1q1bJ7Vr15aMjAyJjIz0d6sVAHXbwba2JdS29+bNm2XXrl3/uhEKdD18LVB79TkqV64sO3bsyPMACQkJbjlRdHS0JCcn29ojRKjbEPZxW/y0vQs0pFOuXDk5cOBAYKvu379fKlSoYGsrA4DPFCjwS5UqJUWKFJHff//dlTtv3jxp1KhRvkrP3eO3grrtYFvb4qftXaAxfLVgwQLp3bu3O0pn7dq1LvQrVqxoa0sDgI8UOPDVX3/9Jdu2bZNrr71WIiIifFQ2ANjznwIfAOAfBRrDBwD4D4EPAEYU6Dj8YHbv3i2fffaZtG/f/qSJ3J9//lnS0tLc+hxff/21rF69Wu666y6pU6dOsLsOaXq5ifnz58sjjzwixYoVk48++kj27dvnnvMFF1wgDz30kLutJ0VMmTJFypYtKw888ID7XT+bM2eOFC1aVJo3b+7K2LhxozsJr2rVqtK6dWs577z/71f88ssvrn30pL1mzZr5uWTniy++kOPHj0tcXJyMGzdOjh07FqjpuuuukyZNmrhDlj/99FPXPrqtL7zwQl/XnXsf/+OPP+STTz5xdXXs2NEdwad0fk/X67bXunPW+5Xut3rCacuWLV0Jixcvlh9++EEaNmzotnMOPRlVD2C55ppr3H4Ras54Dz8lJUXuueceGTVqlKSnpwfqzc7Olm7dusmQIUMC68aPHy8jRoxwJ25pGC5fvjzU2iff5s6dK507d5aXX345cF2hF154we3ouuS80LOyslzYaQBoAOrf+Fn37t1l+PDhMmHCBFeGvqF36dLFnU09Y8YMeeutt9x6vQSHrr/kkktk5MiRLiD9rGfPnjJs2LBAHTnbWf/9/vvv5dtvv3VvBtqRyczMlJ07d0p8fLyfS86zj+u5OI0bN3adGa0v501cT97XN38N/T179kiLFi18XfdTTz0lQ4cOlTFjxrg69DIyeoTiRRddJIMGDZKJEycG9n3tzOq+/8EHH7j9I+TopRXOpMWLF3sZGRnefffd561evTpw1wMGDPCGDx/uRUVFBdbVrl3b27dvn/t54cKFXqdOnc7kUzmnvvzySy8zM9O7/vrrvYMHD7rlxhtvzPMcJk6c6PXv3z+wPjY21tu8efM5fa5n0vTp070VK1Z4bdq0cXfbo0cPb+nSpe52dna2N2fOHHe7a9eu3ldffeVu//33327b+5nW/csvv3gtWrQ4qYwjR454derU8Xbu3Ol98cUX3sMPPxz4/7Zt23rJycm+LTv3Pr5y5Urv7rvvDtRTrVo1t80XLFjgdenSJbD+wQcf9JYsWeLbunVb//rrr17z5s1dDY0aNfJWrVrlbqenp7vXvOrZs6f7XXX48GHvqquuCrmaz3gPPyYmRi6++OKT3tj0Ojo//vij6w3m0B6/nrylZ+0qPZ5ff8+vtCenPZ0cW7dudZegaNq0qft4N23aNPdfWmP9+vUDv6d1a6/Yr+6///6TnroOz2kPt169eq73d/nll+epW3vBJUqUcJ92/Cp33Tm0Z6f7gl56JPe21u0eTvt43bp1pXTp0pKYmOiGMfWqucWLFw+7unNvax2K1U80Sl/nOoSpn2pO3N66f+unWR3eDiVnZQz/RNoQ+pFIh3hyxnKVjofpsEYO3VH0TSBcXHnllfLdd99JzZo13bkKer2NO+64w9V44pi93g6nunXOQocwVqxY4YYA9CxEHev8t7p1HzjxTdLvjhw54oYodThHac1lypQJlBVu2/rPP/90wzZHjx51nbcNGza4YSytW98IcoRb3YMHD5Z27drJjTfe6Ia1dK5K6/fDa/uM9/Bz+/zzz93V20aPHi29evWS7du3uzFf3SF0Z9EXidKdpUaNGn5/zQfoi0DH+PRNTuvSSTztDVSvXt31CHKEW93VqlULTNRqT1e3vTqxbp3c3Lt3b+DTXbiYNGmSm7/K+YQb7tt66tSp0qBBAzcv9+6777o3ev0kH+51X3bZZZKamurG9fXghJyr/+auWy89o738UHLWA1+HePRolU6dOknbtm2lfPnyLgiUTmK99tprbqZ/4MCBblIvXGivXr8gZs2aNTJr1izZsmWL1KpVy03q6CWj9ZLSOvOvE9tRUVHhUrarT7epHq2gE1qxsbGuNt222jPSbf3666+7YAwn+mnl7bfflmeffTZQlh7RMXPmTFm1apULQj2y4/bbbw+bsqtUqeI+xeq+rAdc6EEIGn56dIp+utMDOJYtW+Y+8YTDUVk59Ogj3Zd1VKJfv36BAy90H9eDNvQ1rZ/0NPtOHMUICWdrVmHYsGHeli1bTrp7ndTs27dvYJ1O8CQmJnrx8fFeUlLS2Xoq51SfPn3chI2aPXu2m7zWCUud9MmxaNEir127dm6Cc/v27ef0+Z0NmzZtchPy6tixY97bb7/txcXFec8995x34MCBwENOmDDBu/fee902123vd7///rv3+uuvuzJ++uknb9y4cXlK0sm9jh07uknM9evX+71k58R9fNKkSW6b6v78zTffBOpLTU11dXfu3NlLS0vzfd06Ofvaa68FJmT1wIuWLVt6o0ePPqm2yZMnu/bQnMvKygq5urm0AgAYcdaHdAAAoYHABwAjCHwAMILABwAjCHwAMILABwAjCHwAMILABwAj/g9s0bI0zQMjAAAAAABJRU5ErkJggg=="></details><p class="task"><b>Practice:</b> Try bins=30.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="numpy_binomial_distridution"><h3>Binomial distribution</h3><p>Counts successes over repeated yes or no trials.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">from numpy import random
+import matplotlib.pyplot as plt
+import seaborn as sns
+x = sns.displot(random.binomial(n=25,p=0.5,size=10))
+plt.show()</code></pre></div><details><summary>Show output</summary><img alt="Chart made by Binomial distribution" src="data:image/png;base64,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ctVVV0nnzp3lo48+KtMm69atc8/rMmHCBD+0GQD8T54G69tvvy379++XjRs3yuuvvy733ntvSGGKi4vlZz/7mSxZskT+8Y9/yLZt2+Rvf/sbuwyAr9Ur8fAYPCsrS9LS0uTGG290jXTDDTdIbm6utGnTxv38ySefyPjx4+VPf/qT+/mPf/yjrF27Vp5++umQRtXf0UV9+umn0qFDh7AaPT8/Xy666KKwfqemo07+wb7yh7PZT82aNXMdyDNFeVll7a22aNEiuAn9/759+4LB+kPPnykzM9MtZyspKUk+/PDDs/31Gok6+Qf7yh8s95OnQwFNmzaVo0ePBlv1yJEjcsEFFwR/Lu95APAjT4P12muvlWXLlrl2OX78uGzfvl3i4uLc2KqOQOghvY6/njhxwr1GX6u/Y60yvd2aijr5B/vKHyz3k6djrN9995307t1bWrdu7cZG77//fklPT5df//rXcs4558hjjz0ms2fPllmzZslll10mhw8flqVLl0p0dLQ/9gQAfA9Pg1Vp7/SLL76Q5s2bB4cBtPdar149adSokXvNwYMH5ZtvvpGEhAT3OAD4mefBCgB1jadjrABQFxGsAGCs1gZrUVGRzJ07113RpQoKCmTOnDmydetW4yasGjqLQq9e00uAA/SCiqeeeko2bdpUNYXwwJtvvhlytd1f/vIXefLJJ317BZ7up9dee00++OCDkNbSmS8vvviim3LoR2vWrJGFCxe6ogfqovXR5Z133vFjleS9996TBQsWBMuuc+ynT5/ucuLUqVOVqlOtDFadO6tXe+mMg5UrV8qhQ4ckNTXVXb3197//vVINVh10J/fr109ycnLc5b9q8uTJ7g+HnhT86U9/Khs2bKiOop01/cN3++23y4wZM4Jvbg1U/blVq1by4IMPutD1k5MnT8qtt97q9lPgasKARx991M2GOXDggJ+q5OjsnSlTpgSviNy5c6fMmzfPnXzWpWHDhr6rk9ZHP0P6nlM6I0k/Y1qfLVu2yNixYytVJ0+vvKou//nPf1yDaW9VewjHjh2T559/Xt59993qKlKl6Af2V7/6lZs5EbiCrH79+m6a2oUXXujqq38wrrnmmkptpyrpEYTOG4yIiAj+sbj66qtl5MiR0rhxYyksLHR1HThwYFUWq1J0eqGGp15RWPooQj+omzdvluTk5Eqtv7pceeWVMmrUKDd1UuXl5Um3bt1k2LBh1VWkSuvYsaOMHj06uE9efvllyc7Odp0UFejAnK1a2WONjY0NCZm2bdu6N4dfNWnSpMyH8oEHHnChqtPZ3nrrLUlJSfFV9bSXE/igBui9JLR3rodj2iMKvMn9Qq8qvP7660OKq/tnzJgx8sILL/h2KuFtt90WUnYN1tWrV0vXrl3dZaB68yS/ObNOeqGS9sS7dOkiiYmJcv7551eqSrUyWOsSvS1jz549pVOnTrWi2tpT1aEc7ZF//fXXvq+TjkHefPPNEh8f7/u6BAwZMsQNdaxfv17GjRsnI0aM8H3d9Mh2x44d7iZQr776qtx9992Vukc0wepjU6dOdcMEkyZN8nEt/uurr75yN+qZOHGiPPvss/L444/7ul6nT5+Whx9+WP75z3+6w0y9m5uO6/n1BFaA/vGLiYlxP+q4pNbP7/Tq0P79+7s/6DpMcO6557qht7NVK8dY6wIdX9Uz6HpCTg9hdNBdT2T52dChQ2XAgAHuMO33v/+9tGvXzs/VkaioKFmxYkWwDnqj9759+7oPrZ8tWrRIli9f7k5m/eEPf5Du3bv7uTrOoEGDXAelffv2rtd63nnnuaG2s1Wrg1U/mHpCIeBHP/qR+4vkV3q2PHDIr/de0LHkQG9V39x6gsFvLr74YvftEkqnk+lJx5///OeunnoY7Ufa+9GxVT0xp+OQAdoj6tGjhy/fg/q5CdxXWU866mXpeuZcgyhwr2S/0XuS3HTTTa7YvXr1cjM29FtM9HP2ffdYDQeXtAKAMcZYAcAYwQoAxghWADBGsAKAMYIVAIwRrABgjGAFAGMEKwAY+z89j4XepvFHhgAAAABJRU5ErkJggg=="></details><p class="task"><b>Practice:</b> Raise size to 1000.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="numpy_normal_distribution"><h3>Normal distribution</h3><p>A bell curve drawn from random samples.</p><p class="fix">Fixed here: removed kde and bins, which cause an error with kind=&quot;kde&quot;.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">from numpy import random
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.displot(random.normal(size=1000), kind=&quot;kde&quot;, color=&quot;red&quot;, label=&quot;Normal&quot;)
+
+plt.show()</code></pre></div><details><summary>Show output</summary><img alt="Chart made by Normal distribution" src="data:image/png;base64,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rFixAq+++io6dOhg13UQEQkZ24OV2Dd6/PhxXM/9c8Ayjj788ccfKMlROHBW0lls2LDBtFZzcbQuwYULF7B+/XqUL18+5K1VERG7hCVYRUSiia19rCIi0UjBKiISYgrWBPPnz0+cnRBOXCTw9ttvm8dhru4KMy4lfuONN8yS4aTT3sJp9+7d+Pe//2364cNhx44d+Ne//oUvvvjC9PdHAmfA8JpHAsczOBg8YcKExNk54cSFPHz/Tz/9NHHGUCRwwRKvhR0UrOBKuXj07NkTH7IqTxhxjm+LFi3MoohTp06Zj7k4Ilz2799vlhlzwHD16tW49957w/XWibjqrlu3bmb2yCEuF7YZB00524TzpLlE+nFWEwuzd9991yzRfv7558P8zjCzcG6//XYUKlQI33//PR5jacow4gyfu+++26xY4ve+b9++YXz3y/hH9ZFHHrlqwVLI+MTXs2dP3+uvv+678847w3o14uPjfXPnzk18zypVqvgOHjwYtmNYtWqV79NPP018v0qVKoXtvf1mz57tO3LkiK9169a+bdu22f7+L730ku+tt95KfJ/atWv7jh49avv7JjVt2jTfxYsXfRUrVgzr+9L8+fPN+9PJkyd9tWrVCusxrFu3zrd27Vrznvv37/dVq1YtrO9P/Hlr3Lixb9iwYb5x48bZ8v62Lml1Ck7Z4l9qP672ateunflfLk7g/990001YxEroNuCt7i+//JLsK3NOLv9q8zF79mwzv5fHdOXKtFDgiref/DVfEzRv3tzUYfDXYmDxG84ltgtvv9esWZPsy7Pl2KZNG7veMkW8DR04cGDi51iDgj8bSQsD2e22226z+y1Sxbsivy+//BJt27YN67GwFgh99tln5mf+iSeeCOv708iRI029kit/J0MpKoJ127ZtZgWYX968eU2I8fabt2Nc4cXiMHbhLXfS9ycGSjbWnASrpp3AmTNnTB8n5/Qy6EOJfZdXvj8DlbfDxKI3Tz31VOJKNztw9dyVx9CxY0ezfDmceH391534Mf8t2vz8889455130qwYZxd2g2XJksU0OsJp4cKFOHDggOkOsTNYo7or4JVXXvHVr1/fN2jQIN8999zju+6665LdGtvt2LFjvsOHDye+zf333+/79ttv7X7bZHbu3Olr0KCBuUWLpHB1BYwYMcI3fvz4xFONjY317dmzJyKnHomuAOL3mt9zfu/Djbf/p06dSnxbdgXw38KlWbNmvjvuuMP8zjdp0sTXvn170yUWalHRYk1Njx490KpVK/Np1n7lIFazENVjDAT/Yj766KMYP348Tp8+bVoRvE0JFy4b7tSpkxlIyZ49u7klrlChArJGsECw3e677z5TI4C1KFjZiPUnklZg8zp2ybAkJ2dFsKXO73nlypWvubtHKHEmBH/OX375ZdMtc/LkybCuquTAIe8O/XeKrJZXjnVbQyyqg5UX1H9R2dfJvkj+kIVLy5YtTVfEn//8Z3NbxFsz1kYIl7Vr15r3mzZtmnkQp30VZVHgMGNfX548eWx/17p16+KFF14wfXulS5fG559/bvt7pqZLly5hf2/+MW/QoEFijWRifY6k3SN24iwMhjpnI7AW7XfffWf+qIcLv/9+27dvNz8DnCERalrSKiISYuEdORARiQIKVhGREFOwioiEmIJVRCTEFKwiIiGmYBURCTEFq4hIiClYRURC7P8BWYYVuOgQkegAAAAASUVORK5CYII="></details><p class="task"><b>Practice:</b> Set loc=50 and scale=5.</p><label><input type="checkbox" class="done"> Done</label></article><h2 id="t7">Machine learning</h2><article data-id="linear_regersion_formula"><h3>Regression by formula</h3><p>Slope and intercept calculated by hand.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">week =[1,2,3,4,5]
+sales = [1.2,1.8,2.6,3.2,3.8]
+sx,sy,sx2,sxy = 0,0,0,0
+for i in range(len(week)):
+    sx = sx + week[i]
+    sy = sy + sales[i]
+    sx2 = sx2+week[i] * week[i]
+    sxy = sxy + week[i] * sales[i]
+ax = sx / len(week)
+ay = sy / len(week)
+ax2 = sx2 / len(week)
+axy = sxy / len(week)
+a1 =(axy - ax * ay) / (ax2 - ax * ax)
+a0 =(ay - a1 * ax)
+print(f&quot;{a1:.2f}x + {a0:.2f}&quot;)</code></pre></div><details><summary>Show output</summary><pre class='out'>0.66x + 0.54</pre></details><p class="task"><b>Practice:</b> Predict sales for week 7.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="ml_linear"><h3>Regression with scikit-learn</h3><p>The same line, fitted by a library.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+x = [[1],[2],[3],[4],[5]]
+y = [1.2,1.8,2.6,3.2,3.8]
+model = LinearRegression()
+model.fit(x,y)
+coff = model.coef_[0]
+print(coff)
+pre = model.predict([[7]])
+print(&quot;prediction of 7&quot;, pre[0])
+pre = model.predict([[12]])
+print(&quot;prediction of 12&quot;, pre[0])</code></pre></div><details><summary>Show output</summary><pre class='out'>0.66
+prediction of 7 5.16
+prediction of 12 8.46</pre></details><p class="task"><b>Practice:</b> Compare with the formula lesson.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="ml_linear_excel"><h3>Regression from Excel</h3><p>Training data comes from a spreadsheet.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import pandas as pd
+from sklearn.linear_model import LinearRegression
+df = pd.read_excel(&quot;linear_data.xlsx&quot;)
+x = df[[&#x27;x&#x27;]]
+y = df[[&#x27;y&#x27;]]
+model = LinearRegression()
+model.fit(x,y)
+coff = model.coef_[0]
+print(coff)
+pre7 = pd.DataFrame([[7]], columns=[&#x27;x&#x27;])
+pre = model.predict(pre7)
+print(&quot;prediction of 7&quot;, pre[0])
+pre12 = pd.DataFrame([[12]], columns=[&#x27;x&#x27;])
+pre = model.predict(pre12)
+print(&quot;prediction of 12&quot;, pre[0])</code></pre></div><details><summary>Show output</summary><pre class='out'>[0.66]
+prediction of 7 [5.16]
+prediction of 12 [8.46]</pre></details><p class="task"><b>Practice:</b> Plot the points and the line.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="user_define_linear"><h3>Regression from your input</h3><p>You type the data, the model predicts.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+x = list(map(eval,input(&quot;enter the x values:&quot;).split(&#x27;,&#x27;)))
+y = list(map(eval,input(&quot;enter the y values:&quot;).split(&#x27;,&#x27;)))
+X = np.array(x).reshape(-1,1)
+Y = np.array(y)
+model = LinearRegression()
+model.fit(X,Y)
+x_pred = eval(input(&quot;enter the prodict:&quot;))
+y_pred =model.predict([[x_pred]])
+print(f&quot;predict of {x_pred} : {y_pred}&quot;)</code></pre></div><details><summary>Show output</summary><p class="in">Sample input: <code>1,2,3,4, 2,4,6,8, 5</code></p><pre class='out'>enter the x values:enter the y values:enter the prodict:predict of 5 : [10.]</pre></details><p class="task"><b>Practice:</b> Use float instead of eval.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="linear_pro"><h3>Polynomial regression</h3><p>Adds squared terms so the line can curve.</p><p class="fix">Fixed here: coef_q was a typo for coef_, and an unused import is removed.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+x = np.array([1,2,3,4]).reshape(-1,1)
+y = np.array([1,4,9,15])
+poly = PolynomialFeatures(degree=2)
+x_poly = poly.fit_transform(x)
+model = LinearRegression()
+model.fit(x_poly,y)
+coeff = model.coef_
+print(f&quot;co-efficient {coeff}&quot;)
+print(f&quot;intercept {model.intercept_}&quot;)
+x_test = poly.transform([[10]])
+y_pred = model.predict(x_test)
+print(f&quot;\nprediction for 10: {y_pred}&quot;)</code></pre></div><details><summary>Show output</summary><pre class='out'>co-efficient [0.   0.95 0.75]
+intercept -0.7499999999999964
+
+prediction for 10: [83.75]</pre></details><p class="task"><b>Practice:</b> Try degree=3.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="kmean_clustering_algo"><h3>K-means clustering</h3><p>Groups points around three centres.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+np.random.seed(0)
+x =np.array([[2,10],[2,5],[8,4],[5,8],[7,5],[6,4],[1,2],[4,9]])
+num_clusters = 3
+kmeans = KMeans(n_clusters=num_clusters)
+kmeans.fit(x)
+cluster_centers = kmeans.cluster_centers_
+labels = kmeans.labels_
+print(cluster_centers)
+
+plt.scatter(x[:,0],x[:,1],c=labels,cmap=&#x27;viridis&#x27;)
+plt.scatter(cluster_centers[:, 0], cluster_centers[:, 1], marker=&#x27;x&#x27;, s=200, linewidths=3, color=&#x27;r&#x27;, label=&#x27;Centroids&#x27;)
+plt.title(&#x27;K-means Clustering&#x27;)
+plt.xlabel(&#x27;X&#x27;)
+plt.ylabel(&#x27;Y&#x27;)
+plt.legend()
+plt.show()</code></pre></div><details><summary>Show output</summary><pre class='out'>[[7.         4.33333333]
+ [3.66666667 9.        ]
+ [1.5        3.5       ]]</pre><img alt="Chart made by K-means clustering" src="data:image/png;base64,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"></details><p class="task"><b>Practice:</b> Change num_clusters to 2.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="confusion_matrix_"><h3>Model scores</h3><p>Accuracy, recall, precision and F1. This matrix is laid out [[TP, FP], [FN, TN]].</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import numpy as np
+def cal_mat(c_matrix):
+    tp = c_matrix[0,0]
+    tn = c_matrix[1,1]
+    fp = c_matrix[0,1]
+    fn = c_matrix[1,0]
+    accuracy = (tp+tn)/(tp+tn+fp+fn)
+    recall = tp/(tp+fn)
+    precision = tp/(tp+fp)
+    F1 = 2*precision*recall/(precision+recall)
+    return accuracy,recall,precision,F1
+
+c_m =np.array([[80,20],[10,90]])
+ac,re,pr,f1 = cal_mat(c_m)
+print(f&quot;accuracy  : {ac:.2f},\nrecall    : {re:.2f},\nprecision : {pr:.2f},\nF1 Score  : {f1:.2f}.&quot;)</code></pre></div><details><summary>Show output</summary><pre class='out'>accuracy  : 0.85,
+recall    : 0.89,
+precision : 0.80,
+F1 Score  : 0.84.</pre></details><p class="task"><b>Practice:</b> Make recall low and precision high.</p><label><input type="checkbox" class="done"> Done</label></article><article data-id="decision_tree_play"><h3>Decision tree</h3><p>Learns yes or no rules from a table. It needs data.csv, which is not in the repository.</p><div class="code"><button class="copy">Copy</button><pre><code class="language-python">import sys
+import matplotlib
+matplotlib.use(&#x27;Agg&#x27;)
+
+import pandas
+from sklearn import tree
+from sklearn.tree import DecisionTreeClassifier
+import matplotlib.pyplot as plt
+
+df = pandas.read_csv(&quot;data.csv&quot;)
+
+d = {&#x27;UK&#x27;: 0, &#x27;USA&#x27;: 1, &#x27;N&#x27;: 2}
+df[&#x27;Nationality&#x27;] = df[&#x27;Nationality&#x27;].map(d)
+d = {&#x27;YES&#x27;: 1, &#x27;NO&#x27;: 0}
+df[&#x27;Go&#x27;] = df[&#x27;Go&#x27;].map(d)
+
+features = [&#x27;Age&#x27;, &#x27;Experience&#x27;, &#x27;Rank&#x27;, &#x27;Nationality&#x27;]
+
+X = df[features]
+y = df[&#x27;Go&#x27;]
+
+dtree = DecisionTreeClassifier()
+dtree = dtree.fit(X, y)
+
+tree.plot_tree(dtree, feature_names=features)
+
+plt.savefig(sys.stdout.buffer)
+sys.stdout.flush()</code></pre></div><p class="task"><b>Practice:</b> Create data.csv with Age, Experience, Rank, Nationality and Go.</p><label><input type="checkbox" class="done"> Done</label></article></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+if(window.hljs)hljs.highlightAll();
+let done={};try{done=JSON.parse(localStorage.getItem('done'))||{}}catch(e){}
+const cards=[...document.querySelectorAll('article')];
+function prog(){document.getElementById('prog').textContent=cards.filter(c=>done[c.dataset.id]).length+' of '+cards.length+' lessons done'}
+cards.forEach(c=>{const b=c.querySelector('.done');b.checked=!!done[c.dataset.id];
+b.onchange=()=>{done[c.dataset.id]=b.checked;try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}prog()};
+const k=c.querySelector('.copy');k.onclick=()=>navigator.clipboard.writeText(c.querySelector('code').textContent).then(()=>k.textContent='Copied',()=>k.textContent='Select and copy')});
+prog();
+const q=document.getElementById('q');
+q.oninput=()=>{const v=q.value.toLowerCase();cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(v));save()};
+
+// Python runs in a worker, so a loop that never ends can be stopped
+const PY='https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+const WORKER=`importScripts('${PY}pyodide.js');
+const ready=loadPyodide({indexURL:'${PY}'});
+onmessage=async e=>{let out='';const add=t=>{if(out.length<5000)out+=t+'\\n'};
+try{const py=await ready;postMessage({started:1});
+py.setStdout({batched:add});py.setStderr({batched:add});
+const g=py.toPy({__name__:'__main__',_lines:e.data.input});
+py.runPython(`+'`'+`import builtins
+_it=iter(_lines.split("\\\\n") if _lines else [])
+def input(p=""):
+    try: v=next(_it)
+    except StopIteration: raise EOFError("no more input: add one value per line in the input box") from None
+    print(str(p)+v)
+    return v`+'`'+`,{globals:g});
+try{py.runPython(e.data.code,{globals:g})}finally{py.runPython('import sys;sys.stdout.flush()')}
+}catch(x){const m=String(x.message||x).trim().split('\\n');add(m.slice(-1)[0])}
+postMessage({out})}`;
+let worker,busy=null,edits={};
+function finish(text){if(!busy)return;clearTimeout(busy.timer);busy.out.textContent=text||'(no output)';busy.run.disabled=false;busy.stop.disabled=true;busy=null}
+function kill(msg){worker?.terminate();worker=null;finish(msg)}
+function start(box){if(busy)kill('Stopped because another lesson was run.');
+busy=box;box.run.disabled=true;box.stop.disabled=false;box.out.hidden=false;box.out.textContent='Loading Python. The first run takes a few seconds.';
+try{if(!worker){worker=new Worker(URL.createObjectURL(new Blob([WORKER],{type:'text/javascript'})));
+worker.onmessage=m=>{if(m.data.started){clearTimeout(busy.timer);busy.out.textContent='Running...';busy.timer=setTimeout(()=>kill('Stopped after 10 seconds. Is there a loop that never ends?'),10000)}else finish(m.data.out)};
+worker.onerror=()=>kill('Python could not load. Check your connection and try again.')}
+box.timer=setTimeout(()=>kill('Python took too long to load. Try again.'),60000);
+worker.postMessage({code:box.code.value,input:box.input.value})}catch(x){kill('This browser cannot run Python here.')}}
+function open_(c){const t=c.querySelector('.try');if(!t||!t.isConnected)return;
+const id=c.dataset.id,orig=c.querySelector('code').textContent,sample=t.dataset.in.replace(/\n$/,''),d=document.createElement('div');
+d.innerHTML='<textarea class="ed" aria-label="Your code" spellcheck="false"></textarea><label class="il">Input, one value per line<textarea class="inp" rows="3"></textarea></label><button class="run">Run</button><button class="stop" disabled>Stop</button><button class="reset">Reset</button><pre class="out" hidden></pre>';
+const q=s=>d.querySelector(s),box={code:q('.ed'),input:q('.inp'),run:q('.run'),stop:q('.stop'),out:q('.out')};
+box.code.value=edits[id]?.[0]??orig;box.input.value=edits[id]?.[1]??sample;box.code.rows=Math.min(24,box.code.value.split('\n').length+2);
+if(!/input\(/.test(orig))q('.il').hidden=true;
+d.oninput=()=>{edits[id]=[box.code.value,box.input.value];save()};
+box.run.onclick=()=>start(box);box.stop.onclick=()=>kill('Stopped.');
+q('.reset').onclick=()=>{delete edits[id];box.code.value=orig;box.input.value=sample;box.out.hidden=true;save()};
+t.replaceWith(d)}
+const save=()=>window.claude?.hot?.snapshot(()=>({q:q.value,edits}));
+cards.forEach(c=>{const t=c.querySelector('.try');if(t)t.onclick=()=>open_(c)});
+
+const boot=v=>{if(!v)return;q.value=v.q||'';q.oninput();edits=v.edits||{};cards.filter(c=>edits[c.dataset.id]).forEach(open_)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script></body></html>
